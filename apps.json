@@ -23,9 +23,10 @@
       "id": "contactsync",
       "name": "ContactSync",
       "package": "com.wonderperk.contactsync",
+      "app_store": "https://apps.apple.com/app/id6836879640",
       "status": "live",
       "tagline": "The networking app that adds real people in your niche to your contacts.",
-      "about": "Choose who lands in your phone contacts: people with your tags, buyers or sellers, a state, an age range. They get your number too, always both ways. Android, 18+.",
+      "about": "Choose who lands in your phone contacts: people with your tags, buyers or sellers, a state, an age range. They get your number too, always both ways. Android and iPhone, 18+.",
       "icon": "contactsync/icon.png",
       "accent": "#7d9bff",
       "privacy": "privacy/contactsync.html",
@@ -41,11 +42,11 @@
       "promo": {
         "code": "FOUNDER100",
         "text": "Launch bonus: your first month is free, plus 6 more months with this code (first 100 members).",
-        "where": "After you sign in: Profile > Subscription > Have a code?"
+        "where": "On Android, after you sign in: Profile > Subscription > Have a code?"
       },
       "delete_account_updated": "24 November 2026",
       "guided_steps": true,
-      "after_install": "Open ContactSync and sign in with your WhatsApp number. Then claim your bonus: Profile > Subscription > Have a code?",
+      "after_install": "Open ContactSync and sign in with your phone number. Then claim your bonus: Profile > Subscription > Have a code?",
       "support": "support/contactsync.html",
       "support_updated": "21 November 2026"
     },
