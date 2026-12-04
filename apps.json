@@ -59,7 +59,7 @@
       "app_store": "https://apps.apple.com/app/id6837359227",
       "status": "testing",
       "tagline": "Three match. One doesn't. Spot it.",
-      "about": "A picture puzzle game: four pictures, three share something, tap the odd one out. Hundreds of tricky levels, stars to earn, daily goals. No timer, no account.",
+      "about": "A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.",
       "icon": "odd1out/icon.png",
       "accent": "#FFD23F",
       "privacy": "privacy/odd1out.html",
@@ -69,7 +69,9 @@
       "guided_steps": true,
       "after_install": "Open Odd One Out and play the first level. No sign-up needed.",
       "wait_tip": true,
-      "inapp_tip": true
+      "inapp_tip": true,
+      "press": "press/odd1out.html",
+      "press_updated": "4 December 2026"
     }
   ]
 }
