@@ -459,6 +459,7 @@ EXTRA_PAGES = {
     "delete_account": ("delete-account", "Delete your account", "Delete your account"),
     "child_safety": ("child-safety", "Child safety", "Child Safety Standards"),
     "support": ("support", "Help and support", "Help and support"),
+    "press": ("press", "Press kit", "Press kit"),
 }
 
 

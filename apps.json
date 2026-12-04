@@ -17,7 +17,9 @@
       "inapp_tip": true,
       "guided_steps": true,
       "after_install": "Open LINKING and play. Please keep it installed for two weeks: Google counts testers before the public release.",
-      "app_store": "https://apps.apple.com/app/id6836969551"
+      "app_store": "https://apps.apple.com/app/id6836969551",
+      "press": "press/linking.html",
+      "press_updated": "4 December 2026"
     },
     {
       "id": "contactsync",
