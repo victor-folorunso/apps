@@ -50,7 +50,9 @@
       "guided_steps": true,
       "after_install": "Open ContactSync and sign in with your phone number. Then claim your bonus: Profile > Subscription > Have a code?",
       "support": "support/contactsync.html",
-      "support_updated": "21 November 2026"
+      "support_updated": "21 November 2026",
+      "press": "press/contactsync.html",
+      "press_updated": "4 December 2026"
     },
     {
       "id": "odd1out",
