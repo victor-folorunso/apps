@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ContactSync: grow your contacts with real people in your niche</title>
+<meta name="description" content="ContactSync adds real people from your niche to your phone contacts, and adds you to theirs. Free on Google Play and the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ContactSync: grow your contacts with real people in your niche">
+<meta property="og:description" content="Adds real people from your niche to your phone contacts, and adds you to theirs. Free on Google Play and the App Store.">
+<meta property="og:image" content="https://victor-folorunso.github.io/apps/contactsync/press/banner-1024x500.png">
+<meta property="og:url" content="https://victor-folorunso.github.io/apps/go/linkedin/">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d1530;color:#fff;
+display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{padding:32px 20px;max-width:420px}
+img{width:88px;height:88px;border-radius:22px}
+h1{font-size:1.4rem;margin:16px 0 6px}
+p{opacity:.8;margin:0 0 22px}
+a.b{display:block;margin:10px 0;padding:14px;border-radius:14px;background:#3b82f6;color:#fff;text-decoration:none;font-weight:700}
+a.b.alt{background:#1f2a4d}
+</style>
+</head>
+<body><main>
+<img src="../../contactsync/icon.png" alt="ContactSync">
+<h1>ContactSync</h1>
+<p id="msg">Real people from your niche, added to your phone contacts.</p>
+<a class="b" id="play" href="#">Get it on Google Play</a>
+<a class="b alt" id="ios" href="#">Download on the App Store</a>
+</main>
+<script>
+// Partner link: count the tap (anonymous: phone type, LinkedIn app or not,
+// and this link's tag), then send the person to their store. The tags below
+// let each store count visits and installs from this link: Play Console >
+// Acquisition reports (UTM), App Store Connect > Analytics > Campaigns.
+(function () {
+  var TAG = "linkedin";          // goes into site_events.source
+  var CAMPAIGN = "partner_linkedin";
+  var PT = "";                   // Apple provider token (App Store Connect > Analytics > Campaigns)
+  var play = "https://play.google.com/store/apps/details?id=com.wonderperk.contactsync&referrer=" +
+    encodeURIComponent("utm_source=linkedin&utm_medium=partner&utm_campaign=" + CAMPAIGN);
+  var ios = "https://apps.apple.com/app/apple-store/id6836879640?" +
+    (PT ? "pt=" + PT + "&" : "") + "ct=" + CAMPAIGN + "&mt=8";
+  document.getElementById("play").href = play;
+  document.getElementById("ios").href = ios;
+
+  var ua = navigator.userAgent;
+  var platform = /android/i.test(ua) ? "android"
+    : (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) ? "ios" : "other";
+  var browser = /linkedinapp/i.test(ua) ? "linkedin" : "browser";
+
+  // Once per visit, so going back to this page doesn't count twice.
+  var key = "pc_" + TAG;
+  var seen = false;
+  try { seen = sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch (e) {}
+  if (!seen && navigator.sendBeacon) {
+    navigator.sendBeacon("https://otghxtziicgflxletusz.supabase.co/functions/v1/track", JSON.stringify(
+      { app: "contactsync", event: "partner_click", platform: platform, browser: browser, source: TAG }));
+  }
+
+  if (platform === "android") { document.getElementById("msg").textContent = "Opening Google Play..."; location.replace(play); }
+  else if (platform === "ios") { document.getElementById("msg").textContent = "Opening the App Store..."; location.replace(ios); }
+})();
+</script>
+</body>
+</html>
