@@ -59,15 +59,7 @@ a.b.alt{background:#1f2a4d}
       { app: "contactsync", event: "partner_click", platform: platform, browser: browser, source: TAG }));
   }
 
-  if (platform === "android") {
-    // Open the Play Store app itself (keeps the referrer tag); if this
-    // browser can't hand off to apps, fall back to Play's web page.
-    document.getElementById("msg").textContent = "Opening Google Play...";
-    var q = play.split("?")[1];
-    location.href = "intent://details?" + q + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
-      encodeURIComponent(play) + ";end";
-    setTimeout(function () { if (!document.hidden) location.replace(play); }, 2000);
-  }
+  if (platform === "android") { document.getElementById("msg").textContent = "Opening Google Play..."; location.replace(play); }
   else if (platform === "ios") { document.getElementById("msg").textContent = "Opening the App Store..."; location.replace(ios); }
 })();
 </script>
