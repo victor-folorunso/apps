@@ -30,8 +30,8 @@ a.b.alt{background:#1f2a4d}
 <a class="b alt" id="ios" href="#">Download on the App Store</a>
 </main>
 <script>
-// Partner link: count the tap (anonymous: phone type, LinkedIn app or not,
-// and this link's tag), then send the person to their store. The tags below
+// Partner link: count the open and the store chosen (anonymous: phone type,
+// LinkedIn app or not, and this link's tag), then send the person to their store. The tags below
 // let each store count visits and installs from this link: Play Console >
 // Acquisition reports (UTM), App Store Connect > Analytics > Campaigns.
 (function () {
@@ -50,17 +50,29 @@ a.b.alt{background:#1f2a4d}
     : (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) ? "ios" : "other";
   var browser = /linkedinapp/i.test(ua) ? "linkedin" : "browser";
 
-  // Once per visit, so going back to this page doesn't count twice.
-  var key = "pc_" + TAG;
-  var seen = false;
-  try { seen = sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch (e) {}
-  if (!seen && navigator.sendBeacon) {
-    navigator.sendBeacon("https://otghxtziicgflxletusz.supabase.co/functions/v1/track", JSON.stringify(
-      { app: "contactsync", event: "partner_click", platform: platform, browser: browser, source: TAG }));
+  // Counts: the page opening (partner_view) and the store the person goes to
+  // (partner_play / partner_appstore). Each once per browser session, so a
+  // reload or going back doesn't count twice.
+  function count(event) {
+    var key = "pc_" + TAG + "_" + event;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("https://otghxtziicgflxletusz.supabase.co/functions/v1/track", JSON.stringify(
+        { app: "contactsync", event: event, platform: platform, browser: browser, source: TAG }));
+    }
   }
+  count("partner_view");
+  document.getElementById("play").addEventListener("click", function () { count("partner_play"); });
+  document.getElementById("ios").addEventListener("click", function () { count("partner_appstore"); });
 
-  if (platform === "android") { document.getElementById("msg").textContent = "Opening Google Play..."; location.replace(play); }
-  else if (platform === "ios") { document.getElementById("msg").textContent = "Opening the App Store..."; location.replace(ios); }
+  // Phones go straight to their own store; that counts as going to it.
+  if (platform === "android") {
+    document.getElementById("msg").textContent = "Opening Google Play...";
+    count("partner_play"); location.replace(play);
+  } else if (platform === "ios") {
+    document.getElementById("msg").textContent = "Opening the App Store...";
+    count("partner_appstore"); location.replace(ios);
+  }
 })();
 </script>
 </body>
