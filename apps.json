@@ -87,7 +87,7 @@
       "guided_steps": true,
       "inapp_tip": true,
       "wait_tip": true,
-      "after_install": "Open WAOFE, tap Fight the AI and pick an element. No sign-up needed.",
+      "after_install": "Open WAOFE, tap Fight and pick an element. New? Tap Training first. No sign-up needed.",
       "privacy": "privacy/waofe.html",
       "privacy_updated": "6 December 2026"
     },
