@@ -90,6 +90,24 @@
       "after_install": "Open WAOFE, tap Fight the AI and pick an element. No sign-up needed.",
       "privacy": "privacy/waofe.html",
       "privacy_updated": "6 December 2026"
+    },
+    {
+      "id": "lineup",
+      "name": "Lineup",
+      "package": "com.wonderperk.lineup",
+      "status": "testing",
+      "tagline": "You saw the face for a second. Now pick it out.",
+      "about": "An eyewitness game: see a face for a moment, look through mugshots, then pick the culprit out of a lineup, or say they aren't there. Chapters of connected cases, a different witness every time. No account, no ads.",
+      "icon": "lineup/icon.png",
+      "accent": "#F0A848",
+      "privacy": "privacy/lineup.html",
+      "privacy_updated": "6 December 2026",
+      "support": "support/lineup.html",
+      "support_updated": "6 December 2026",
+      "guided_steps": true,
+      "after_install": "Open Lineup and play the first case. No sign-up needed.",
+      "wait_tip": true,
+      "inapp_tip": true
     }
   ]
 }
