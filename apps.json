@@ -74,6 +74,22 @@
       "inapp_tip": true,
       "press": "press/odd1out.html",
       "press_updated": "4 December 2026"
+    },
+    {
+      "id": "waofe",
+      "name": "WAOFE",
+      "package": "com.wonderperk.waofe",
+      "icon": "waofe/icon.png",
+      "tagline": "Water. Air. Ordinary. Fire. Earth. Pick your element and fight.",
+      "about": "A 2.5D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers, and fight the AI or a friend on the same Wi-Fi. No account, no ads.",
+      "accent": "#F07A2E",
+      "status": "testing",
+      "guided_steps": true,
+      "inapp_tip": true,
+      "wait_tip": true,
+      "after_install": "Open WAOFE, tap Fight the AI and pick an element. No sign-up needed.",
+      "privacy": "privacy/waofe.html",
+      "privacy_updated": "6 December 2026"
     }
   ]
 }
