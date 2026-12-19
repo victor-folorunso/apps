@@ -49,7 +49,25 @@ REVEAL = """<script>
 </script>"""
 
 
-def page(title, description, body, depth, accent="#e0a36a", nav="apps"):
+ORIGIN = "https://victor-folorunso.github.io"
+
+
+def share_tags(title, description, path, image):
+    """Link preview (WhatsApp, LinkedIn, X, email): a wide banner when there is
+    one, else the app icon as a small square card."""
+    url = f"{SITE}{path}"
+    img = image or "/images/og.jpg"
+    wide = not img.endswith("icon.png")
+    e = html.escape
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:site_name" content="wonderperk">\n'
+            f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n'
+            f'<meta property="og:image" content="{ORIGIN}{img}">\n'
+            f'<meta name="twitter:card" content="{"summary_large_image" if wide else "summary"}">')
+
+
+def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="", image=None):
     cur = lambda n: ' aria-current="page"' if n == nav else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -61,7 +79,11 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps"):
 <meta name="theme-color" content="#0a0b12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap"></noscript>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/touch-icon.png">
+{share_tags(title, description, path, image)}
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/pages.css">
 <style>:root {{ --accent:{accent}; }} {LEGACY}</style>
@@ -592,7 +614,8 @@ public release.</p>"""
 <p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
     if app.get("track_url"):
         body += TRACK % {"url": app["track_url"], "app": app["id"]}
-    return page(f"{app['name']} by wonderperk", app["tagline"], body, 1, app.get("accent", "#e0a36a"))
+    return page(f"{app['name']} by wonderperk", app["tagline"], body, 1, app.get("accent", "#e0a36a"),
+                path=f"{app['id']}/", image=(lambda m: f"/apps/{app['id']}/" + (m["banner"] or "icon.png"))(media(app['id'])))
 
 
 def reading_page(app, title, text, updated, depth=2):
@@ -609,7 +632,7 @@ def privacy_page(app):
     text = (ROOT / app["privacy"]).read_text(encoding="utf-8")
     body = reading_page(app, "Privacy Policy", text, app["privacy_updated"])
     return page(f"{app['name']} Privacy Policy", f"Privacy policy for {app['name']}.", body, 2,
-                app.get("accent", "#e0a36a"))
+                app.get("accent", "#e0a36a"), path=f"{app['id']}/privacy/", image=f"/apps/{app['id']}/icon.png")
 
 
 # Optional extra pages: apps.json key -> (folder under <id>/, link label, page title).
@@ -625,12 +648,12 @@ EXTRA_PAGES = {
 
 
 def extra_page(app, key):
-    _, _, title = EXTRA_PAGES[key]
+    slug, _, title = EXTRA_PAGES[key]
     text = (ROOT / app[key]).read_text(encoding="utf-8")
     updated = app.get(f"{key}_updated", app["privacy_updated"])
     body = reading_page(app, title, text, updated)
     return page(f"{app['name']} {title}", f"{title} for {app['name']}.", body, 2,
-                app.get("accent", "#e0a36a"))
+                app.get("accent", "#e0a36a"), path=f"{app['id']}/{slug}/", image=f"/apps/{app['id']}/icon.png")
 
 
 def extra_links(app):
@@ -663,7 +686,8 @@ def concept_page(cid, c):
 <div class="glass prose rv">{rest}</div>
 {MAKER % {"name": name}}
 </section>"""
-    return page(f"{c['name']} by wonderperk", c["description"], body, 1, c["accent"])
+    return page(f"{c['name']} by wonderperk", c["description"], body, 1, c["accent"],
+                path=f"{cid}/", image=f"/apps/{cid}/icon.png")
 
 
 def hub_card(href, name, icon, tagline, accent, chips, stage, go):
@@ -709,7 +733,7 @@ def index_page(data):
 <div class="app-grid">
 {''.join(shelf)}</div>
 <p class="hub-note glass rv">Like trying apps before anyone else? <a href="https://groups.google.com/g/{data['testers_group']}">Join the wonderperk testers</a>: one Google group covers every new Android app.</p>"""
-    out = page("Apps by Folorunso Victor (wonderperk)", "Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.", body, 0)
+    out = page("Apps by Folorunso Victor (wonderperk)", "Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.", body, 0, path="")
     return out
 
 
