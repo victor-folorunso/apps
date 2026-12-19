@@ -1,0 +1,26 @@
+<h2>How it works</h2>
+<ul>
+  <li>Each batch has a price ladder: every step needs more buyers and unlocks a
+      lower price. Everyone pays the lowest price the batch reaches.</li>
+  <li>Joining is free. You can leave until 48 hours before the batch closes; if
+      it falls short, nobody pays anything.</li>
+  <li>Payment is cash or transfer to the seller on delivery, once the item
+      arrives as described. Problems can be reported from the order.</li>
+  <li>Optional installation by a vetted local installer, paid to them once it works.</li>
+  <li>One account, three sides: buyer, seller or installer. A switch on the
+      Account tab shows only the side in use.</li>
+  <li>Sellers can link their store, but only on Jumia, Konga or Amazon, so
+      buyers are never sent to an unknown website. The database enforces the
+      same list.</li>
+</ul>
+
+<h2>Built with</h2>
+<p>React Native (Expo SDK 58) on Android and iPhone, with Firebase for sign-in and
+data. There is no server code: the database's security rules are the server,
+allowing only the moves the app's rules allow (join, leave, ship, confirm),
+and a live test checks them.</p>
+
+<h2>Status</h2>
+<p>COD was built and tested in 2026 and parked before release. A group-buying
+app lives or dies on filling batches in one city at a time, which is a
+marketing problem more than a software one.</p>

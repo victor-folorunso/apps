@@ -3,15 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wonderperk apps</title>
-<meta name="description" content="Games and apps by wonderperk.">
-<link rel="icon" href="data:,">
+<title>Apps by Folorunso Victor (wonderperk)</title>
+<meta name="description" content="Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.">
+<meta name="theme-color" content="#0a0b12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>:root { --accent:#e0a36a; } 
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+.button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
+          background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
+.button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+.step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+.step .n { font-weight:700; color:var(--accent); }
+.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
+</style>
 </head>
-<body>
+<body class="pg">
 <header class="site-bar">
   <div class="wrap">
     <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
@@ -23,50 +34,72 @@
   </div>
 </header>
 <main class="wrap">
-<div class="page-head">
+
+<div class="pg-head rv in">
 <p class="eyebrow">Apps</p>
-<h1>wonderperk</h1>
-<p>Games and apps by wonderperk. Want to try new ones before
-anyone else? <a href="https://groups.google.com/g/wonderperk-testers">Join the testers</a>.</p>
+<h1>Apps I designed, built <em>and shipped</em>.</h1>
+<p>Games and apps from idea to the App Store and Google Play, under my studio name wonderperk. Each one built end to end: design, code, backend and launch.</p>
 </div>
-<div class="grid">
-<a class="tile" href="linking/" style="--tile-accent:#e0a36a">
-<div class="tile-media icon"><img src="linking/icon.png" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>LINKING</b><span class="badge">On the App Store</span></div>
-<p class="tile-tagline">Line up. Clash. Break through.</p>
-<p class="tile-about">A two-player strategy board game of diagonal lines, clashes and breakthroughs. Play the computer, a friend on one phone, or a friend&#x27;s phone nearby over Bluetooth.</p>
-<span class="tile-link">Join the test &rarr;</span></div></a>
-<a class="tile" href="contactsync/" style="--tile-accent:#7d9bff">
-<div class="tile-media icon"><img src="contactsync/icon.png" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>ContactSync</b><span class="badge">Google Play and App Store</span></div>
-<p class="tile-tagline">The networking app that adds real people in your niche to your contacts.</p>
-<p class="tile-about">Choose who lands in your phone contacts: people with your tags, buyers or sellers, a state, an age range. They get your number too, always both ways. Android and iPhone, 18+.</p>
-<span class="tile-link">Get it &rarr;</span></div></a>
-<a class="tile" href="odd1out/" style="--tile-accent:#FFD23F">
-<div class="tile-media icon"><img src="odd1out/icon.png" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>Odd One Out</b><span class="badge">On the App Store</span></div>
-<p class="tile-tagline">Three match. One doesn&#x27;t. Spot it.</p>
-<p class="tile-about">A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.</p>
-<span class="tile-link">Join the test &rarr;</span></div></a>
-<a class="tile" href="waofe/" style="--tile-accent:#F07A2E">
-<div class="tile-media icon"><img src="waofe/icon.png" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>WAOFE</b><span class="badge">Testing</span></div>
-<p class="tile-tagline">Water. Air. Ordinary. Fire. Earth. Pick your element and fight.</p>
-<p class="tile-about">A 2.5D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers, and fight the AI or a friend on the same Wi-Fi. No account, and ads only if you ask for a video.</p>
-<span class="tile-link">Join the test &rarr;</span></div></a>
-<a class="tile" href="lineup/" style="--tile-accent:#F0A848">
-<div class="tile-media icon"><img src="lineup/icon.png" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>Lineup</b><span class="badge">Testing</span></div>
-<p class="tile-tagline">You saw the face for a second. Now pick it out.</p>
-<p class="tile-about">An eyewitness game: see a face for a moment, look through mugshots, then pick the culprit out of a lineup, or say they aren&#x27;t there. Chapters of connected cases, a different witness every time. No account, no ads.</p>
-<span class="tile-link">Join the test &rarr;</span></div></a>
+<div class="app-grid">
+<a class="app-card glass rv" href="linking/" style="--tile-accent:#e0a36a">
+<div class="stage"><div class="fan"><div class="phone"><img src="linking/press/screen-1-home.jpg" alt="" loading="lazy"></div><div class="phone"><img src="linking/press/screen-2-daily-rune.jpg" alt="" loading="lazy"></div><div class="phone"><img src="linking/press/screen-3-tower.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="linking/icon.png" alt=""><b>LINKING</b></div>
+<p class="tag">Line up. Clash. Break through.</p><div class="chips"><span class="chip"><span class="dot"></span>On the App Store</span><span class="chip soft" data-x><span class="dot"></span>Testing on Android</span></div>
+<span class="go">See the app &rarr;</span></div></a>
+<a class="app-card glass rv" href="contactsync/" style="--tile-accent:#7d9bff">
+<div class="stage"><div class="fan"><div class="phone"><img src="contactsync/press/screen-1-home.jpg" alt="" loading="lazy"></div><div class="phone"><img src="contactsync/press/screen-2-circle.jpg" alt="" loading="lazy"></div><div class="phone"><img src="contactsync/press/screen-3-say-hi.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="contactsync/icon.png" alt=""><b>ContactSync</b></div>
+<p class="tag">The networking app that adds real people in your niche to your contacts.</p><div class="chips"><span class="chip"><span class="dot"></span>On the App Store</span><span class="chip"><span class="dot"></span>On Google Play</span></div>
+<span class="go">See the app &rarr;</span></div></a>
+<a class="app-card glass rv" href="odd1out/" style="--tile-accent:#FFD23F">
+<div class="stage"><div class="fan"><div class="phone"><img src="odd1out/press/screen-1-home.jpg" alt="" loading="lazy"></div><div class="phone"><img src="odd1out/press/screen-2-game.jpg" alt="" loading="lazy"></div><div class="phone"><img src="odd1out/press/screen-3-win.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="odd1out/icon.png" alt=""><b>Odd One Out</b></div>
+<p class="tag">Three match. One doesn&#x27;t. Spot it.</p><div class="chips"><span class="chip"><span class="dot"></span>On the App Store</span><span class="chip soft" data-x><span class="dot"></span>Testing on Android</span></div>
+<span class="go">See the app &rarr;</span></div></a>
+<a class="app-card glass rv" href="waofe/" style="--tile-accent:#F07A2E">
+<div class="stage"><div class="wide"><div class="phone land"><img src="waofe/shots/shot-1.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="waofe/icon.png" alt=""><b>WAOFE</b></div>
+<p class="tag">Water. Air. Ordinary. Fire. Earth. Pick your element and fight.</p><div class="chips"><span class="chip soft" data-x><span class="dot"></span>Testing on Android</span></div>
+<span class="go">See the app &rarr;</span></div></a>
+<a class="app-card glass rv" href="lineup/" style="--tile-accent:#F0A848">
+<div class="stage"><div class="wide"><div class="phone banner"><img src="lineup/shots/banner.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="lineup/icon.png" alt=""><b>Lineup</b></div>
+<p class="tag">You saw the face for a second. Now pick it out.</p><div class="chips"><span class="chip soft" data-x><span class="dot"></span>Testing on Android</span></div>
+<span class="go">See the app &rarr;</span></div></a>
 </div>
+<div class="pg-sec rv"><h2>Concept projects</h2><p>Built, recorded and shelved before release. The work is still the work.</p></div>
+<div class="app-grid">
+<a class="app-card glass rv" href="bitnook/" style="--tile-accent:#ffa94d">
+<div class="stage"><div class="fan" style="width:130px"><div class="phone" style="width:130px;transform:translateY(-10px) rotate(-4deg)"><img src="bitnook/poster.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="bitnook/icon.png" alt=""><b>Bitnook</b></div>
+<p class="tag">Small games, instantly.</p><div class="chips"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+<span class="go">See the recording &rarr;</span></div></a>
+<a class="app-card glass rv" href="handharbor/" style="--tile-accent:#f2b544">
+<div class="stage"><div class="fan" style="width:130px"><div class="phone" style="width:130px;transform:translateY(-10px) rotate(-4deg)"><img src="handharbor/poster.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="handharbor/icon.png" alt=""><b>Handharbor</b></div>
+<p class="tag">One broker. Your whole project.</p><div class="chips"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+<span class="go">See the recording &rarr;</span></div></a>
+<a class="app-card glass rv" href="cod/" style="--tile-accent:#3dbe8b">
+<div class="stage"><div class="fan" style="width:130px"><div class="phone" style="width:130px;transform:translateY(-10px) rotate(-4deg)"><img src="cod/poster.jpg" alt="" loading="lazy"></div></div></div>
+<div class="body"><div class="title"><img src="cod/icon.png" alt=""><b>COD</b></div>
+<p class="tag">Buy together, pay less.</p><div class="chips"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+<span class="go">See the recording &rarr;</span></div></a>
+</div>
+<p class="hub-note glass rv">Like trying apps before anyone else? <a href="https://groups.google.com/g/wonderperk-testers">Join the wonderperk testers</a>: one Google group covers every new Android app.</p>
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <span><a href="">All apps</a> &middot; &copy; wonderperk</span>
+    <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
     <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
   </div>
 </footer>
+<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>

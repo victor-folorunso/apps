@@ -5,42 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LINKING by wonderperk</title>
 <meta name="description" content="Line up. Clash. Break through.">
-<style>
-:root { --bg:#0f1115; --panel:#181b21; --line:#2a2e36; --text:#ece6da; --dim:#a8a192; --accent:#e0a36a; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text);
-       font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-a { color:var(--accent); }
-h1 { font-size:2rem; margin:0 0 4px; letter-spacing:.02em; }
-h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--accent); }
-.dim { color:var(--dim); }
-.card { display:flex; gap:16px; align-items:center; padding:16px; margin:12px 0;
-        background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        color:inherit; text-decoration:none; }
-.card img { width:72px; height:72px; border-radius:16px; flex:none; }
-.card b { font-size:1.15rem; }
-.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px;
-         border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
-.hero { display:flex; gap:20px; align-items:center; margin:8px 0 24px; }
-.hero img { width:96px; height:96px; border-radius:22px; }
-.step { background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        padding:20px; margin:16px 0; }
-.step .n { font-weight:700; color:var(--accent); }
-.button { display:block; text-align:center; padding:16px; margin-top:12px;
-          border-radius:14px; background:var(--accent); color:#1a0f07;
-          font-weight:700; font-size:1.1rem; text-decoration:none; }
+<meta name="theme-color" content="#0a0b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>:root { --accent:#e0a36a; } 
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+.button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
+          background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
 .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-footer { margin-top:48px; font-size:.9rem; color:var(--dim); }
-.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:20px 0; }
- :root { --accent:#e0a36a; }</style>
+.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+.step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+.step .n { font-weight:700; color:var(--accent); }
+.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
+</style>
 </head>
-<body><main>
+<body class="pg">
+<header class="site-bar">
+  <div class="wrap">
+    <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/websites/">Websites</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 
-<div class="hero" style="margin:0 0 12px;gap:16px"><img src="icon.png" alt="" style="width:72px;height:72px;border-radius:18px">
-<div><h1 style="font-size:1.7rem">LINKING</h1><div class="dim">Line up. Clash. Break through.</div></div></div>
-<p style="margin:0">A two-player strategy board game of diagonal lines, clashes and breakthroughs. Play the computer, a friend on one phone, or a friend&#x27;s phone nearby over Bluetooth.</p>
+<section class="app-hero">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>LINKING</h1></div>
+<p class="tagline">Line up. Clash. Break through.</p>
+<p class="about">A two-player strategy board game of diagonal lines, clashes and breakthroughs. Play the computer, a friend on one phone, or a friend&#x27;s phone nearby over Bluetooth.</p>
+<div class="chips"><a class="chip" href="https://apps.apple.com/app/id6836969551"><span class="dot"></span>On the App Store</a><a class="chip soft" href="#test"><span class="dot"></span>Testing on Android</a></div>
+<div class="btns"><a class="btn btn-store" href="https://apps.apple.com/app/id6836969551">&#63743; App Store</a></div><p class="test-hint"><a class="quiet-link" href="#test">Or try the Android test version &darr;</a></p>
+</div>
+<div class="hero-visual rv in"><div class="phone back"><img src="press/screen-2-daily-rune.jpg" alt="" loading="lazy"></div><div class="phone"><video src="press/linking-gameplay-30s.mp4" poster="press/screen-1-home.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
+</section>
+<div class="gallery-wrap rv"><div class="gallery" id="gal"><figure class=""><div class="phone"><img src="press/screen-1-home.jpg" alt="LINKING: Home" loading="lazy"></div><figcaption>Home</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-2-daily-rune.jpg" alt="LINKING: Daily rune" loading="lazy"></div><figcaption>Daily rune</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-3-tower.jpg" alt="LINKING: Tower" loading="lazy"></div><figcaption>Tower</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-4-clash.jpg" alt="LINKING: Clash" loading="lazy"></div><figcaption>Clash</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-5-shadow.jpg" alt="LINKING: Shadow" loading="lazy"></div><figcaption>Shadow</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-6-how-to-play.jpg" alt="LINKING: How to play" loading="lazy"></div><figcaption>How to play</figcaption></figure></div>
+<button class="gal-btn prev" type="button" aria-label="Previous" onclick="document.getElementById('gal').scrollBy({left:-320,behavior:'smooth'})">&larr;</button>
+<button class="gal-btn next" type="button" aria-label="Next" onclick="document.getElementById('gal').scrollBy({left:320,behavior:'smooth'})">&rarr;</button></div>
+<section class="app-story">
+<div class="glass prose rv"><h3>About the game</h3>
+<p>Every pawn steps one square in any direction. Pawns lined up corner to corner form lines, and
+longer lines hit harder. When enemy pawns touch, the stronger line wins and sends the losers home.
+Get one pawn to the far side, or wear your opponent's balance down to zero, to win.</p>
+<ul>
+<li><b>Daily Rune:</b> a new one-move puzzle every day, three tries, and a streak to keep.</li>
+<li><b>The Tower:</b> 20 computer guardians, each with its own style, up to the Rune King.</li>
+<li><b>Link Up:</b> play a friend's phone right next to you over Bluetooth, with no Wi-Fi or internet.</li>
+<li><b>Solo and Pass &amp; Play:</b> the computer on three levels, or two players on one phone.</li>
+<li><b>Learn in minutes:</b> a picture guide and short hands-on lessons.</li>
+<li><b>Fair to everyone:</b> the two armies never look alike, colour-blind players included. No account needed.</li>
+</ul></div>
+<div class="glass maker rv">
+<div class="who"><img src="/assets/avatar.jpg" alt="Folorunso Victor"><div><b>Folorunso Victor</b><div class="dim" style="font-size:.9rem">Designed and built it, end to end</div></div></div>
+<h3>Want an app like LINKING?</h3>
+<p>I take apps from the first idea to the App Store and Google Play: the design, the code, the backend and the launch.</p>
+<a class="btn" href="/#contact">Get in touch &rarr;</a>
+</div>
+</section>
 
+<details class="test glass" id="test">
+<summary><span>&#129514;</span><span><span class="t">Help test LINKING on Android</span><br><span class="s">It&#39;s in testing on Google Play. About 10 minutes to join.</span></span><span class="arrow">&#9662;</span></summary>
+<div class="test-body">
 <style>
 .flow-head { font-size:1.35rem; font-weight:800; margin:28px 0 2px; }
 .gstep { display:flex; gap:14px; background:var(--panel); border:2px solid var(--line);
@@ -206,9 +237,39 @@ installed for two weeks: Google counts testers before the public release.</p>
   });
   render();
 })();
+</script></div>
+</details>
+<script>
+(function () {
+  var t = document.getElementById("test"); if (!t) return;
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+  var steps = null; try { steps = JSON.parse(localStorage.getItem("wp-steps-linking")); } catch (e) {}
+  var campaign = q.get("src") || q.get("ttclid") || q.get("fbclid") || q.get("gclid") || q.get("ref") || location.hash === "#test";
+  var inapp = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  if (campaign || inapp || (steps && steps.joined)) {
+    t.open = true;
+    if (campaign || inapp) { var hero = document.querySelector(".app-hero"); hero.parentNode.insertBefore(t, hero.nextSibling); }
+  }
+  document.querySelectorAll('a[href="#test"]').forEach(function (a) {
+    a.addEventListener("click", function () { t.open = true; });
+  });
+})();
 </script>
-<h2>More</h2>
-<p><a href="privacy/">Privacy policy</a> &middot; <a href="press/">Press kit</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
-<footer><a href="../">All apps</a> &middot; &copy; wonderperk</footer>
-</main></body>
+<p class="more-links"><a href="privacy/">Privacy policy</a> &middot; <a href="press/">Press kit</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
+    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "bitnook": {
+    "name": "Bitnook",
+    "tagline": "Small games, instantly.",
+    "description": "A concept project: a shelf of tiny games that live on your phone, passed to a friend with no internet.",
+    "accent": "#ffa94d",
+    "intro": "<p>A shelf of tiny games that live on your phone, and a way to hand one to a\nfriend the way you'd pass a photo: AirDrop, Nearby Share, Bluetooth, WhatsApp.\nNo account, no server, no internet.</p>",
+    "caption": "Recorded from the app: the shelf, Pentiles, Snake and Dinah."
+  },
+  "handharbor": {
+    "name": "Handharbor",
+    "tagline": "One broker. Your whole project.",
+    "description": "A concept project: a directory of digital project brokers, each checked by a real person before they're listed.",
+    "accent": "#f2b544",
+    "intro": "<p>A directory of digital project brokers: people who take on a client's whole\nproject, put the team together and deliver it. Every broker on the register was\nchecked by a real person before they appeared, and again every 30 days.\nClients hire them where their record lives, on Upwork, Fiverr or LinkedIn, so\nHandharbor never touches project money.</p>",
+    "caption": "Recorded from the app on sample data: the welcome screen, the register, a broker's profile and credential, and the review queue."
+  },
+  "cod": {
+    "name": "COD",
+    "tagline": "Buy together, pay less.",
+    "description": "A concept project: buy solar, inverters and appliances together in Nigeria, pay less, and pay on delivery.",
+    "accent": "#3dbe8b",
+    "intro": "<p>Group buying for big-ticket items in Nigeria: solar systems, inverters,\nbatteries, air conditioners. Buyers join a two-week batch for free, the price\ndrops as more people join, and everyone pays the seller on delivery. The app\nnever touches the money.</p>",
+    "caption": "Recorded from the app: batches, a batch's price steps, filters, installers, and switching to the seller side."
+  }
+}

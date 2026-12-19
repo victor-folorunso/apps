@@ -5,42 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Odd One Out by wonderperk</title>
 <meta name="description" content="Three match. One doesn&#x27;t. Spot it.">
-<style>
-:root { --bg:#0f1115; --panel:#181b21; --line:#2a2e36; --text:#ece6da; --dim:#a8a192; --accent:#e0a36a; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text);
-       font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-a { color:var(--accent); }
-h1 { font-size:2rem; margin:0 0 4px; letter-spacing:.02em; }
-h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--accent); }
-.dim { color:var(--dim); }
-.card { display:flex; gap:16px; align-items:center; padding:16px; margin:12px 0;
-        background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        color:inherit; text-decoration:none; }
-.card img { width:72px; height:72px; border-radius:16px; flex:none; }
-.card b { font-size:1.15rem; }
-.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px;
-         border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
-.hero { display:flex; gap:20px; align-items:center; margin:8px 0 24px; }
-.hero img { width:96px; height:96px; border-radius:22px; }
-.step { background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        padding:20px; margin:16px 0; }
-.step .n { font-weight:700; color:var(--accent); }
-.button { display:block; text-align:center; padding:16px; margin-top:12px;
-          border-radius:14px; background:var(--accent); color:#1a0f07;
-          font-weight:700; font-size:1.1rem; text-decoration:none; }
+<meta name="theme-color" content="#0a0b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>:root { --accent:#FFD23F; } 
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+.button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
+          background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
 .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-footer { margin-top:48px; font-size:.9rem; color:var(--dim); }
-.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:20px 0; }
- :root { --accent:#FFD23F; }</style>
+.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+.step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+.step .n { font-weight:700; color:var(--accent); }
+.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
+</style>
 </head>
-<body><main>
+<body class="pg">
+<header class="site-bar">
+  <div class="wrap">
+    <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/websites/">Websites</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 
-<div class="hero" style="margin:0 0 12px;gap:16px"><img src="icon.png" alt="" style="width:72px;height:72px;border-radius:18px">
-<div><h1 style="font-size:1.7rem">Odd One Out</h1><div class="dim">Three match. One doesn&#x27;t. Spot it.</div></div></div>
-<p style="margin:0">A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.</p>
+<section class="app-hero dup">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>Odd One Out</h1></div>
+<p class="tagline">Three match. One doesn&#x27;t. Spot it.</p>
+<p class="about">A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.</p>
+<div class="chips"><a class="chip" href="https://apps.apple.com/app/id6837359227"><span class="dot"></span>On the App Store</a><a class="chip soft" href="#test"><span class="dot"></span>Testing on Android</a></div>
+<div class="btns"><a class="btn btn-store" href="https://apps.apple.com/app/id6837359227">&#63743; App Store</a></div><p class="test-hint"><a class="quiet-link" href="#test">Or try the Android test version &darr;</a></p>
+</div>
+<div class="hero-visual rv in"><div class="phone back"><img src="press/screen-2-game.jpg" alt="" loading="lazy"></div><div class="phone"><img src="press/screen-1-home.jpg" alt="Odd One Out: Home" loading="lazy"></div></div>
+</section>
+<div class="gallery-wrap rv"><div class="gallery" id="gal"><figure class=""><div class="phone"><img src="press/screen-1-home.jpg" alt="Odd One Out: Home" loading="lazy"></div><figcaption>Home</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-2-game.jpg" alt="Odd One Out: Game" loading="lazy"></div><figcaption>Game</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-3-win.jpg" alt="Odd One Out: Win" loading="lazy"></div><figcaption>Win</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-4-levels.jpg" alt="Odd One Out: Levels" loading="lazy"></div><figcaption>Levels</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-5-goals.jpg" alt="Odd One Out: Goals" loading="lazy"></div><figcaption>Goals</figcaption></figure><figure class=""><div class="phone"><img src="press/screen-6-store.jpg" alt="Odd One Out: Store" loading="lazy"></div><figcaption>Store</figcaption></figure></div>
+<button class="gal-btn prev" type="button" aria-label="Previous" onclick="document.getElementById('gal').scrollBy({left:-320,behavior:'smooth'})">&larr;</button>
+<button class="gal-btn next" type="button" aria-label="Next" onclick="document.getElementById('gal').scrollBy({left:320,behavior:'smooth'})">&rarr;</button></div>
+<section class="app-story">
+<div class="glass prose rv"><h3>About the game</h3>
+<p>Every level hides a rule: things that grow from bulbs, animals that died out, numbers that are prime.
+Three pictures follow it and one breaks it. Each set also has a decoy, a picture that looks like the
+answer but isn't, so the obvious tap is often wrong. After every right answer the game shows the rule,
+so players learn something as they go.</p>
+<ul>
+<li><b>500 hand-made levels,</b> each with a decoy and one answer you can defend.</li>
+<li><b>No timer:</b> think as long as you like.</li>
+<li><b>Ask a friend:</b> stuck? Send the puzzle as a picture and let a friend help.</li>
+<li><b>Two tries per level and five lives</b> that refill over time.</li>
+<li><b>Stars, hints, daily goals and a daily streak.</b></li>
+<li><b>No account needed.</b> Progress stays on the phone.</li>
+</ul></div>
+<div class="glass maker rv">
+<div class="who"><img src="/assets/avatar.jpg" alt="Folorunso Victor"><div><b>Folorunso Victor</b><div class="dim" style="font-size:.9rem">Designed and built it, end to end</div></div></div>
+<h3>Want an app like Odd One Out?</h3>
+<p>I take apps from the first idea to the App Store and Google Play: the design, the code, the backend and the launch.</p>
+<a class="btn" href="/#contact">Get in touch &rarr;</a>
+</div>
+</section>
 
+<details class="test glass" id="test">
+<summary><span>&#129514;</span><span><span class="t">Help test Odd One Out on Android</span><br><span class="s">It&#39;s in testing on Google Play. About 10 minutes to join.</span></span><span class="arrow">&#9662;</span></summary>
+<div class="test-body">
 <style>
 .flow-head { font-size:1.35rem; font-weight:800; margin:28px 0 2px; }
 .gstep { display:flex; gap:14px; background:var(--panel); border:2px solid var(--line);
@@ -206,9 +238,39 @@ installed for two weeks: Google counts testers before the public release.</p>
   });
   render();
 })();
+</script></div>
+</details>
+<script>
+(function () {
+  var t = document.getElementById("test"); if (!t) return;
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+  var steps = null; try { steps = JSON.parse(localStorage.getItem("wp-steps-odd1out")); } catch (e) {}
+  var campaign = q.get("src") || q.get("ttclid") || q.get("fbclid") || q.get("gclid") || q.get("ref") || location.hash === "#test";
+  var inapp = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  if (campaign || inapp || (steps && steps.joined)) {
+    t.open = true;
+    if (campaign || inapp) { var hero = document.querySelector(".app-hero"); hero.parentNode.insertBefore(t, hero.nextSibling); }
+  }
+  document.querySelectorAll('a[href="#test"]').forEach(function (a) {
+    a.addEventListener("click", function () { t.open = true; });
+  });
+})();
 </script>
-<h2>More</h2>
-<p><a href="privacy/">Privacy policy</a> &middot; <a href="terms/">Terms of service</a> &middot; <a href="press/">Press kit</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
-<footer><a href="../">All apps</a> &middot; &copy; wonderperk</footer>
-</main></body>
+<p class="more-links"><a href="privacy/">Privacy policy</a> &middot; <a href="terms/">Terms of service</a> &middot; <a href="press/">Press kit</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
+    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
 </html>

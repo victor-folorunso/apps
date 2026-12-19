@@ -17,44 +17,40 @@ Served by GitHub Pages at https://victor-folorunso.github.io/apps/
 
 import html
 import json
+import re
 from pathlib import Path
+
+from PIL import Image
 
 ROOT = Path(__file__).parent
 SITE = "https://victor-folorunso.github.io/apps/"
 
-STYLE = """
-:root { --bg:#0f1115; --panel:#181b21; --line:#2a2e36; --text:#ece6da; --dim:#a8a192; --accent:#e0a36a; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text);
-       font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-a { color:var(--accent); }
-h1 { font-size:2rem; margin:0 0 4px; letter-spacing:.02em; }
-h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--accent); }
-.dim { color:var(--dim); }
-.card { display:flex; gap:16px; align-items:center; padding:16px; margin:12px 0;
-        background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        color:inherit; text-decoration:none; }
-.card img { width:72px; height:72px; border-radius:16px; flex:none; }
-.card b { font-size:1.15rem; }
-.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px;
-         border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
-.hero { display:flex; gap:20px; align-items:center; margin:8px 0 24px; }
-.hero img { width:96px; height:96px; border-radius:22px; }
-.step { background:var(--panel); border:1px solid var(--line); border-radius:16px;
-        padding:20px; margin:16px 0; }
-.step .n { font-weight:700; color:var(--accent); }
-.button { display:block; text-align:center; padding:16px; margin-top:12px;
-          border-radius:14px; background:var(--accent); color:#1a0f07;
-          font-weight:700; font-size:1.1rem; text-decoration:none; }
+# The pages share the portfolio's look: /theme.css and /pages.css come from the
+# victor-folorunso.github.io repo (same site, so the same domain). LEGACY keeps
+# the class names the tester steps were tuned on (.button, .short, .step...).
+LEGACY = """
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+.button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
+          background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
 .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-footer { margin-top:48px; font-size:.9rem; color:var(--dim); }
-.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:20px 0; }
+.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+.step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+.step .n { font-weight:700; color:var(--accent); }
+.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
 """
 
+REVEAL = """<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>"""
 
-def page(title, description, body, depth, accent="#e0a36a"):
-    base = "../" * depth
+
+def page(title, description, body, depth, accent="#e0a36a", nav="apps"):
+    cur = lambda n: ' aria-current="page"' if n == nav else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -62,12 +58,36 @@ def page(title, description, body, depth, accent="#e0a36a"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
-<style>{STYLE} :root {{ --accent:{accent}; }}</style>
+<meta name="theme-color" content="#0a0b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>:root {{ --accent:{accent}; }} {LEGACY}</style>
 </head>
-<body><main>
+<body class="pg">
+<header class="site-bar">
+  <div class="wrap">
+    <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/apps/"{cur("apps")}>Apps</a>
+      <a href="/websites/">Websites</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 {body}
-<footer><a href="{base}">All apps</a> &middot; &copy; wonderperk</footer>
-</main></body>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
+    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
+  </div>
+</footer>
+{REVEAL}
+</body>
 </html>
 """
 
@@ -391,9 +411,101 @@ border-radius:12px;font-size:1.5rem;font-weight:800;letter-spacing:.06em">{html.
 <div class="dim">{html.escape(promo.get('where', ''))}</div></div>"""
 
 
+def caption_of(path):
+    """screen-2-daily-rune.jpg -> Daily rune"""
+    words = re.sub(r"^(screen|shot)-\d+-?", "", Path(path).stem).replace("-", " ").strip()
+    return words[:1].upper() + words[1:] if words else ""
+
+
+def media(app_id):
+    """What an app page can show, found in its folder: screenshots from press/
+    (screen-*.jpg) or shots/ (shot-*.jpg), a banner (shots/banner.jpg, else the
+    press banner) and a gameplay video (press/*.mp4)."""
+    folder = ROOT / app_id
+    files = sorted(folder.glob("press/screen-*.jpg")) or sorted(folder.glob("shots/shot-*.jpg"))
+    shots = []
+    for f in files:
+        with Image.open(f) as im:
+            land = im.width > im.height
+        shots.append({"src": f.relative_to(folder).as_posix(), "caption": caption_of(f), "land": land})
+    banner = next((f.relative_to(folder).as_posix() for f in [folder / "shots/banner.jpg", folder / "press/banner-1024x500.png"] if f.exists()), None)
+    video = next((f.relative_to(folder).as_posix() for f in sorted(folder.glob("press/*.mp4"))), None)
+    return {"shots": shots, "banner": banner, "video": video}
+
+
+def story(app):
+    """The app's own description from its press page: everything between
+    "In one line" and the screenshots or video, headings made smaller."""
+    if not app.get("press"):
+        return ""
+    text = (ROOT / app["press"]).read_text(encoding="utf-8")
+    m = re.search(r"<h2>In one line</h2>.*?</p>(.*?)<h2>(?:Gameplay video|Screenshots)", text, re.S)
+    if not m:
+        return ""
+    return m.group(1).strip().replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+
+
+def phone(src, land=False, cls="", video=None, poster=None, alt=""):
+    kind = "phone land" if land else "phone"
+    inner = (f'<video src="{video}" poster="{poster or ""}" autoplay muted loop playsinline preload="metadata"></video>'
+             if video else f'<img src="{src}" alt="{html.escape(alt)}" loading="lazy">')
+    return f'<div class="{(kind + " " + cls).strip()}">{inner}</div>'
+
+
+def store_chips(app):
+    chips = []
+    if app.get("app_store"):
+        chips.append('<a class="chip" href="%s"><span class="dot"></span>On the App Store</a>' % html.escape(app["app_store"]))
+    if app["status"] == "live":
+        chips.append('<span class="chip"><span class="dot"></span>On Google Play</span>')
+    else:
+        chips.append('<a class="chip soft" href="#test"><span class="dot"></span>Testing on Android</a>')
+    return '<div class="chips">' + "".join(chips) + "</div>"
+
+
+MAKER = """<div class="glass maker rv">
+<div class="who"><img src="/assets/avatar.jpg" alt="Folorunso Victor"><div><b>Folorunso Victor</b><div class="dim" style="font-size:.9rem">Designed and built it, end to end</div></div></div>
+<h3>Want an app like %(name)s?</h3>
+<p>I take apps from the first idea to the App Store and Google Play: the design, the code, the backend and the launch.</p>
+<a class="btn" href="/#contact">Get in touch &rarr;</a>
+</div>"""
+
+# The tester steps sit in a closed panel at the bottom. Visitors who come for
+# the test (from an ad or a shared tester link, inside TikTok/Instagram, or
+# halfway through the steps) get it opened and moved up under the app.
+TEST_OPEN = r"""<script>
+(function () {
+  var t = document.getElementById("test"); if (!t) return;
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent || "";
+  var steps = null; try { steps = JSON.parse(localStorage.getItem("wp-steps-%(id)s")); } catch (e) {}
+  var campaign = q.get("src") || q.get("ttclid") || q.get("fbclid") || q.get("gclid") || q.get("ref") || location.hash === "#test";
+  var inapp = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  if (campaign || inapp || (steps && steps.joined)) {
+    t.open = true;
+    if (campaign || inapp) { var hero = document.querySelector(".app-hero"); hero.parentNode.insertBefore(t, hero.nextSibling); }
+  }
+  document.querySelectorAll('a[href="#test"]').forEach(function (a) {
+    a.addEventListener("click", function () { t.open = true; });
+  });
+})();
+</script>"""
+
+
+def test_panel(app, name, how):
+    if app["status"] != "testing":
+        return ""
+    return f"""<details class="test glass" id="test">
+<summary><span>&#129514;</span><span><span class="t">Help test {name} on Android</span><br><span class="s">It&#39;s in testing on Google Play. About 10 minutes to join.</span></span><span class="arrow">&#9662;</span></summary>
+<div class="test-body">{how}</div>
+</details>
+{TEST_OPEN % {"id": app["id"]}}"""
+
+
 def app_page(app, data):
     play = f"https://play.google.com/store/apps/details?id={app['package']}"
     name = html.escape(app["name"])
+    track = lambda event: f' data-track="{event}"' if app.get("track_url") else ""
+    m = media(app["id"])
     if app["status"] == "testing" and app.get("guided_steps"):
         how = guided_steps(app, name, f"https://groups.google.com/g/{data['testers_group']}",
                            f"https://play.google.com/apps/testing/{app['package']}",
@@ -401,52 +513,101 @@ def app_page(app, data):
     elif app["status"] == "testing":
         group = f"https://groups.google.com/g/{data['testers_group']}"
         test = f"https://play.google.com/apps/testing/{app['package']}"
-        how = f"""
-<p>{name} is in testing on Google Play. Two taps on your Android phone, with
-the same Google account as your Play Store:</p>
+        inapp = INAPP_TIP.replace('%LINK%', SITE.split('//')[1] + app['id']) if app.get('inapp_tip') else ''
+        how = f"""{inapp}
+<p>Two taps on your Android phone, with the same Google account as your Play Store:</p>
 <div class="step"><span class="n">1.</span> Join the testers (once; it covers every wonderperk app).
-<a class="button" href="{group}"{' data-track="join"' if app.get('track_url') else ''}>Join testers</a></div>{WAIT_TIP if app.get('wait_tip') else ''}
+<a class="button" href="{group}"{track("join")}>Join testers</a></div>{WAIT_TIP if app.get('wait_tip') else ''}
 <div class="step"><span class="n">2.</span> Tap <b>Become a tester</b>, then <b>Download it on Google Play</b>.
-<a class="button" href="{test}"{' data-track="get"' if app.get('track_url') else ''}>Get {name}</a></div>
+<a class="button" href="{test}"{track("get")}>Get {name}</a></div>
 <p class="dim">Just joined? Step 2 can take a few minutes to recognise you.
 Please keep the app installed for two weeks: Google counts testers before the
 public release.</p>"""
     else:
+        how = ""
+
+    # Store buttons: the real, public ways to get it.
+    btns = []
+    if app.get("app_store"):
+        btns.append(f'<a class="btn btn-store" href="{html.escape(app["app_store"])}"{track("app_store")}>&#63743; App Store</a>')
+    if app["status"] == "live":
         # data-play: the tracking script adds an install referrer (where the
         # visitor came from, and any invite code) so the app can read it.
-        how = f"""<a class="button" href="{play}" data-play{' data-track="get"' if app.get('track_url') else ''}>Get it on Google Play</a>
-<div id="ref-box" class="short" style="display:none">A friend invited you: your invite code
+        btns.append(f'<a class="btn btn-store" href="{play}" data-play{track("get")}>&#9654; Google Play</a>')
+    hint = ""
+    if app["status"] == "testing":
+        hint = f'<p class="test-hint"><a class="quiet-link" href="#test">{"Or try the Android test version" if btns else "Try the Android test version"} &darr;</a></p>'
+    ref = ""
+    if app["status"] == "live":
+        ref = """<div id="ref-box" class="short" style="display:none">A friend invited you: your invite code
 <b id="ref-code" style="letter-spacing:.08em"></b> is added for you. If it isn&#39;t, type it in on the profile step.</div>"""
-    if app.get("guided_steps") and app["status"] == "testing":
-        # The app, then the first step, all without scrolling on a phone; the
-        # in-app-browser help lives under step 1, the bonus after the steps.
-        body = f"""
-<div class="hero" style="margin:0 0 12px;gap:16px"><img src="icon.png" alt="" style="width:72px;height:72px;border-radius:18px">
-<div><h1 style="font-size:1.7rem">{name}</h1><div class="dim">{html.escape(app['tagline'])}</div></div></div>
-<p style="margin:0">{html.escape(app['about'])}</p>
-{how}
-{promo_box(app['promo']) + chr(10) if app.get('promo') else ''}<h2>More</h2>
-<p><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
-        if app.get("track_url"):
-            body += TRACK % {"url": app["track_url"], "app": app["id"]}
-        return page(f"{app['name']} by wonderperk", app["tagline"], body, 1, app.get("accent", "#e0a36a"))
+
+    # The picture next to the words: a phone with the first screenshot (a
+    # second one behind it), the game's own video, or its banner.
+    shots = m["shots"]
+    if m["video"]:
+        poster = next((s["src"] for s in shots if not s["land"]), "")
+        visual = phone(None, video=m["video"], poster=poster)
+        if len(shots) > 1:
+            visual = phone(shots[1]["src"], cls="back") + visual
+    elif shots and not shots[0]["land"]:
+        visual = (phone(shots[1]["src"], cls="back") if len(shots) > 1 else "") + phone(shots[0]["src"], alt=f"{app['name']}: {shots[0]['caption']}")
+    elif shots:
+        visual = phone(shots[0]["src"], land=True, alt=f"{app['name']}: {shots[0]['caption']}")
+    elif m["banner"]:
+        visual = f'<div class="phone banner"><img src="{m["banner"]}" alt="{name}"></div>'
+    else:
+        visual = '<img class="big-icon" src="icon.png" alt="">'
+
+    gallery = ""
+    if len(shots) > 1:
+        figs = "".join(f'<figure class="{"land" if s["land"] else ""}">{phone(s["src"], land=s["land"], alt=app["name"] + ": " + s["caption"])}'
+                       f'<figcaption>{html.escape(s["caption"])}</figcaption></figure>' for s in shots)
+        gallery = f"""<div class="gallery-wrap rv"><div class="gallery" id="gal">{figs}</div>
+<button class="gal-btn prev" type="button" aria-label="Previous" onclick="document.getElementById('gal').scrollBy({{left:-320,behavior:'smooth'}})">&larr;</button>
+<button class="gal-btn next" type="button" aria-label="Next" onclick="document.getElementById('gal').scrollBy({{left:320,behavior:'smooth'}})">&rarr;</button></div>"""
+
+    # On a phone the gallery comes straight after, so a still in the hero would repeat it.
+    dup = " dup" if gallery and not m["video"] else ""
+    about = story(app) or f"<h3>About {name}</h3><p>{html.escape(app['about'])}</p>"
+    promo = promo_box(app['promo']) if app.get('promo') else ""
     body = f"""
-{INAPP_TIP.replace('%LINK%', SITE.split('//')[1] + app['id']) + chr(10) if app.get('inapp_tip') else ''}<div class="hero"><img src="icon.png" alt="">
-<div><h1>{name}</h1><div class="dim">{html.escape(app['tagline'])}</div></div></div>
-<p>{html.escape(app['about'])}</p>
-{promo_box(app['promo']) + chr(10) if app.get('promo') else ''}{app_store_box(app, name)}{how}
-<h2>More</h2>
-<p><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
+<section class="app-hero{dup}">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>{name}</h1></div>
+<p class="tagline">{html.escape(app['tagline'])}</p>
+<p class="about">{html.escape(app['about'])}</p>
+{store_chips(app)}
+<div class="btns">{''.join(btns)}</div>{hint}{ref}
+</div>
+<div class="hero-visual rv in">{visual}</div>
+</section>
+{gallery}
+<section class="app-story">
+<div class="glass prose rv">{about}</div>
+{MAKER % {"name": name}}
+</section>
+{promo}
+{test_panel(app, name, how)}
+<p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
     if app.get("track_url"):
         body += TRACK % {"url": app["track_url"], "app": app["id"]}
     return page(f"{app['name']} by wonderperk", app["tagline"], body, 1, app.get("accent", "#e0a36a"))
 
 
+def reading_page(app, title, text, updated, depth=2):
+    body = f"""<article class="read glass">
+<a class="crumb" href="../"><img src="../icon.png" alt="">{html.escape(app['name'])}</a>
+<h1>{html.escape(title)}</h1>
+<p class="dim">Last updated {html.escape(updated)}</p>
+{text}
+</article>"""
+    return body
+
+
 def privacy_page(app):
     text = (ROOT / app["privacy"]).read_text(encoding="utf-8")
-    body = f"""<h1>{html.escape(app['name'])}: Privacy Policy</h1>
-<p class="dim">Last updated {html.escape(app['privacy_updated'])}</p>
-{text}"""
+    body = reading_page(app, "Privacy Policy", text, app["privacy_updated"])
     return page(f"{app['name']} Privacy Policy", f"Privacy policy for {app['name']}.", body, 2,
                 app.get("accent", "#e0a36a"))
 
@@ -467,9 +628,7 @@ def extra_page(app, key):
     _, _, title = EXTRA_PAGES[key]
     text = (ROOT / app[key]).read_text(encoding="utf-8")
     updated = app.get(f"{key}_updated", app["privacy_updated"])
-    body = f"""<h1>{html.escape(app['name'])}: {html.escape(title)}</h1>
-<p class="dim">Last updated {html.escape(updated)}</p>
-{text}"""
+    body = reading_page(app, title, text, updated)
     return page(f"{app['name']} {title}", f"{title} for {app['name']}.", body, 2,
                 app.get("accent", "#e0a36a"))
 
@@ -479,65 +638,79 @@ def extra_links(app):
                    for key, (folder, label, _) in EXTRA_PAGES.items() if app.get(key))
 
 
-# The hub uses the portfolio's shared theme (/theme.css from the
-# victor-folorunso.github.io repo) so it matches the home page and /websites/.
-# The app pages keep STYLE: their tester steps were tuned on it.
+# Concept projects: apps that were built and shelved. Their text is in
+# concepts/<id>.html (the sections) and concepts/concepts.json (name, tagline,
+# intro); the recording and poster sit in <id>/.
+def concepts():
+    return json.loads((ROOT / "concepts" / "concepts.json").read_text(encoding="utf-8"))
+
+
+def concept_page(cid, c):
+    rest = (ROOT / "concepts" / f"{cid}.html").read_text(encoding="utf-8").replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+    name = html.escape(c["name"])
+    body = f"""
+<section class="app-hero">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>{name}</h1></div>
+<p class="tagline">{html.escape(c['tagline'])}</p>
+<div class="about">{c['intro']}</div>
+<div class="chips" style="margin-top:20px"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+</div>
+<div class="hero-visual rv in"><div class="reel-phone"><div class="phone"><video src="showcase.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dim" style="text-align:center;font-size:.85rem;margin-top:12px">{c['caption']}</p></div></div>
+</section>
+<section class="app-story">
+<div class="glass prose rv">{rest}</div>
+{MAKER % {"name": name}}
+</section>"""
+    return page(f"{c['name']} by wonderperk", c["description"], body, 1, c["accent"])
+
+
+def hub_card(href, name, icon, tagline, accent, chips, stage, go):
+    return f"""<a class="app-card glass rv" href="{href}" style="--tile-accent:{accent}">
+<div class="stage">{stage}</div>
+<div class="body"><div class="title"><img src="{icon}" alt=""><b>{html.escape(name)}</b></div>
+<p class="tag">{html.escape(tagline)}</p>{chips}
+<span class="go">{go} &rarr;</span></div></a>
+"""
+
+
 def index_page(data):
     cards = []
     for app in data["apps"]:
-        badge = "Testing" if app["status"] == "testing" else "On Google Play"
-        if app.get("app_store"):
-            badge = "On the App Store" if app["status"] == "testing" else "Google Play and App Store"
-        cards.append(f"""<a class="tile" href="{app['id']}/" style="--tile-accent:{app.get('accent', '#e0a36a')}">
-<div class="tile-media icon"><img src="{app['icon']}" alt=""></div>
-<div class="tile-body"><div class="tile-title"><b>{html.escape(app['name'])}</b><span class="badge">{badge}</span></div>
-<p class="tile-tagline">{html.escape(app['tagline'])}</p>
-<p class="tile-about">{html.escape(app['about'])}</p>
-<span class="tile-link">{'Join the test' if app['status'] == 'testing' else 'Get it'} &rarr;</span></div></a>
-""")
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wonderperk apps</title>
-<meta name="description" content="Games and apps by wonderperk.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/theme.css">
-</head>
-<body>
-<header class="site-bar">
-  <div class="wrap">
-    <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="/apps/" aria-current="page">Apps</a>
-      <a href="/websites/">Websites</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap">
-<div class="page-head">
+        m = media(app["id"])
+        portrait = [s for s in m["shots"] if not s["land"]]
+        land = [s for s in m["shots"] if s["land"]]
+        if len(portrait) >= 3:
+            stage = '<div class="fan">' + "".join(f'<div class="phone"><img src="{app["id"]}/{s["src"]}" alt="" loading="lazy"></div>' for s in portrait[:3]) + "</div>"
+        elif land:
+            stage = f'<div class="wide"><div class="phone land"><img src="{app["id"]}/{land[0]["src"]}" alt="" loading="lazy"></div></div>'
+        elif m["banner"]:
+            stage = f'<div class="wide"><div class="phone banner"><img src="{app["id"]}/{m["banner"]}" alt="" loading="lazy"></div></div>'
+        else:
+            stage = f'<img class="big-icon" src="{app["icon"]}" alt="">'
+        chips = store_chips(app).replace('href="#test"', 'data-x').replace("<a ", "<span ").replace("</a>", "</span>")
+        chips = re.sub(r'<span class="chip"( href="[^"]*")', r'<span class="chip"', chips)
+        cards.append(hub_card(f"{app['id']}/", app["name"], app["icon"], app["tagline"], app.get("accent", "#e0a36a"), chips, stage, "See the app"))
+    shelf = []
+    for cid, c in concepts().items():
+        stage = f'<div class="fan" style="width:130px"><div class="phone" style="width:130px;transform:translateY(-10px) rotate(-4deg)"><img src="{cid}/poster.jpg" alt="" loading="lazy"></div></div>'
+        shelf.append(hub_card(f"{cid}/", c["name"], f"{cid}/icon.png", c["tagline"], c["accent"],
+                              '<div class="chips"><span class="chip soft"><span class="dot"></span>Concept project</span></div>', stage, "See the recording"))
+    body = f"""
+<div class="pg-head rv in">
 <p class="eyebrow">Apps</p>
-<h1>wonderperk</h1>
-<p>Games and apps by wonderperk. Want to try new ones before
-anyone else? <a href="https://groups.google.com/g/{data['testers_group']}">Join the testers</a>.</p>
+<h1>Apps I designed, built <em>and shipped</em>.</h1>
+<p>Games and apps from idea to the App Store and Google Play, under my studio name wonderperk. Each one built end to end: design, code, backend and launch.</p>
 </div>
-<div class="grid">
+<div class="app-grid">
 {''.join(cards)}</div>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <span><a href="">All apps</a> &middot; &copy; {html.escape(data['studio'])}</span>
-    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
-  </div>
-</footer>
-</body>
-</html>
-"""
+<div class="pg-sec rv"><h2>Concept projects</h2><p>Built, recorded and shelved before release. The work is still the work.</p></div>
+<div class="app-grid">
+{''.join(shelf)}</div>
+<p class="hub-note glass rv">Like trying apps before anyone else? <a href="https://groups.google.com/g/{data['testers_group']}">Join the wonderperk testers</a>: one Google group covers every new Android app.</p>"""
+    out = page("Apps by Folorunso Victor (wonderperk)", "Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.", body, 0)
+    return out
 
 
 def main():
@@ -553,6 +726,9 @@ def main():
                 (folder / slug).mkdir(exist_ok=True)
                 (folder / slug / "index.html").write_text(extra_page(app, key), encoding="utf-8")
         print(f"built {app['id']}/ ({app['status']})")
+    for cid, c in concepts().items():
+        (ROOT / cid / "index.html").write_text(concept_page(cid, c), encoding="utf-8")
+        print(f"built {cid}/ (concept)")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
 

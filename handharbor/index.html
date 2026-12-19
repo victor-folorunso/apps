@@ -4,43 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Handharbor by wonderperk</title>
-<meta name="description" content="A concept project: a directory of digital project brokers, each checked by a real person before they're listed.">
-<style>
-:root { --bg:#0f1115; --panel:#181b21; --line:#2a2e36; --text:#ece6da; --dim:#a8a192; --accent:#f2b544; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text);
-       font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-a { color:var(--accent); }
-h1 { font-size:2rem; margin:0 0 4px; letter-spacing:.02em; }
-h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--accent); }
-.dim { color:var(--dim); }
-.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px;
-         border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
-.hero { display:flex; gap:20px; align-items:center; margin:8px 0 24px; }
-.hero img { width:96px; height:96px; border-radius:22px; }
-.reel { display:block; width:100%; max-width:360px; margin:24px auto; aspect-ratio:1080/2400;
-        background:#000; border:1px solid var(--line); border-radius:28px; }
-ul { padding-left:1.2em; }
-li { margin:4px 0; }
-footer { margin-top:48px; font-size:.9rem; color:var(--dim); }
+<meta name="description" content="A concept project: a directory of digital project brokers, each checked by a real person before they&#x27;re listed.">
+<meta name="theme-color" content="#0a0b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>:root { --accent:#f2b544; } 
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+.button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
+          background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
+.button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+.short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+.step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+.step .n { font-weight:700; color:var(--accent); }
+.badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
 </style>
 </head>
-<body><main>
+<body class="pg">
+<header class="site-bar">
+  <div class="wrap">
+    <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/websites/">Websites</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 
-<div class="hero"><img src="icon.png" alt="">
-<div><h1>Handharbor <span class="badge">Concept project</span></h1><div class="dim">One broker. Your whole project.</div></div></div>
-
-<p>A directory of digital project brokers: people who take on a client's whole
+<section class="app-hero">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>Handharbor</h1></div>
+<p class="tagline">One broker. Your whole project.</p>
+<div class="about"><p>A directory of digital project brokers: people who take on a client's whole
 project, put the team together and deliver it. Every broker on the register was
 checked by a real person before they appeared, and again every 30 days.
 Clients hire them where their record lives, on Upwork, Fiverr or LinkedIn, so
-Handharbor never touches project money.</p>
-
-<video class="reel" src="showcase.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-<p class="dim" style="text-align:center">Recorded from the app on sample data: the welcome screen, the register, a broker's profile and credential, and the review queue.</p>
-
-<h2>How it works</h2>
+Handharbor never touches project money.</p></div>
+<div class="chips" style="margin-top:20px"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+</div>
+<div class="hero-visual rv in"><div class="reel-phone"><div class="phone"><video src="showcase.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<p class="dim" style="text-align:center;font-size:.85rem;margin-top:12px">Recorded from the app on sample data: the welcome screen, the register, a broker's profile and credential, and the review queue.</p></div></div>
+</section>
+<section class="app-story">
+<div class="glass prose rv"><h3>How it works</h3>
 <ul>
   <li>Brokers apply with a photo of their face, a short intro video and links
       to their freelance profiles.</li>
@@ -54,11 +64,32 @@ Handharbor never touches project money.</p>
       access rules that let each account read only what it should.</li>
 </ul>
 
-<h2>Status</h2>
+<h3>Status</h3>
 <p>Handharbor was built in 2026 and parked before public release. The app, the
 vetting workflow and the backend were finished; paid broker subscriptions were
 in progress when the project was shelved.</p>
-
-<footer><a href="../">All apps</a> &middot; &copy; wonderperk</footer>
-</main></body>
+</div>
+<div class="glass maker rv">
+<div class="who"><img src="/assets/avatar.jpg" alt="Folorunso Victor"><div><b>Folorunso Victor</b><div class="dim" style="font-size:.9rem">Designed and built it, end to end</div></div></div>
+<h3>Want an app like Handharbor?</h3>
+<p>I take apps from the first idea to the App Store and Google Play: the design, the code, the backend and the launch.</p>
+<a class="btn" href="/#contact">Get in touch &rarr;</a>
+</div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
+    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
 </html>
