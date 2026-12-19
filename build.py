@@ -52,6 +52,71 @@ REVEAL = """<script>
 ORIGIN = "https://victor-folorunso.github.io"
 
 
+PORTFOLIO = ORIGIN + "/"
+VICTOR = {"@id": PORTFOLIO + "#victor"}
+STUDIO = {"@type": "Organization", "@id": SITE + "#wonderperk", "name": "wonderperk", "url": SITE,
+          "founder": {"@type": "Person", "@id": PORTFOLIO + "#victor", "name": "Folorunso Victor Wonderful", "url": PORTFOLIO}}
+
+
+def crumbs(path, *names):
+    """Breadcrumb trail for search results: Victor > Apps > <app> > <page>."""
+    items = [("Victor Folorunso", PORTFOLIO), ("Apps", SITE)]
+    parts = [p for p in path.split("/") if p]
+    for i, n in enumerate(names):
+        items.append((n, SITE + "/".join(parts[:i + 1]) + "/"))
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def ld_tag(ld, path):
+    """Structured data (schema.org JSON-LD): tells search engines what the page is about."""
+    graph = list(ld or [])
+    if not any(g.get("@type") == "BreadcrumbList" for g in graph):
+        graph.append(crumbs(path))
+    return ('<script type="application/ld+json">\n'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False).replace("</", "<\\/")
+            + "\n</script>")
+
+
+def blurb(text, limit=158):
+    """A search-result description: the first sentences of the about text, cut at a word."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    end = text[:limit].rfind(". ")
+    if end >= 70:
+        return text[:end + 1]
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "..."
+
+
+APP_CATEGORY = {"contactsync": "SocialNetworkingApplication"}
+
+
+def app_ld(app, m):
+    """What the app is, for Google: a free mobile app or game, on which stores, by whom."""
+    play = f"https://play.google.com/store/apps/details?id={app['package']}"
+    stores = ([play] if app["status"] == "live" else []) + ([app["app_store"]] if app.get("app_store") else [])
+    systems = ["Android"] + (["iOS"] if app.get("app_store") else [])
+    game = "game" in app.get("about", "").lower()
+    d = {"@type": ["MobileApplication", "VideoGame"] if game else "MobileApplication",
+         "@id": SITE + app["id"] + "/#app", "name": app["name"], "url": SITE + app["id"] + "/",
+         "description": " ".join(app.get("about", app["tagline"]).split()),
+         "image": ORIGIN + "/apps/" + app["id"] + "/icon.png",
+         "applicationCategory": "GameApplication" if game else APP_CATEGORY.get(app["id"], "UtilitiesApplication"),
+         "operatingSystem": ", ".join(systems),
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "author": VICTOR, "publisher": {"@id": STUDIO["@id"]}}
+    if game:
+        d["gamePlatform"] = systems
+    if stores:
+        d["installUrl"] = stores[0]
+        d["sameAs"] = stores
+    if m["shots"]:
+        d["screenshot"] = [ORIGIN + "/apps/" + app["id"] + "/" + s["src"] for s in m["shots"][:4]]
+    return d
+
+
 def share_tags(title, description, path, image):
     """Link preview (WhatsApp, LinkedIn, X, email): a wide banner when there is
     one, else the app icon as a small square card."""
@@ -67,7 +132,7 @@ def share_tags(title, description, path, image):
             f'<meta name="twitter:card" content="{"summary_large_image" if wide else "summary"}">')
 
 
-def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="", image=None):
+def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="", image=None, ld=None):
     cur = lambda n: ' aria-current="page"' if n == nav else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -84,6 +149,7 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/touch-icon.png">
 {share_tags(title, description, path, image)}
+{ld_tag(ld, path)}
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/pages.css">
 <style>:root {{ --accent:{accent}; }} {LEGACY}</style>
@@ -614,8 +680,14 @@ public release.</p>"""
 <p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
     if app.get("track_url"):
         body += TRACK % {"url": app["track_url"], "app": app["id"]}
-    return page(f"{app['name']} by wonderperk", app["tagline"], body, 1, app.get("accent", "#e0a36a"),
-                path=f"{app['id']}/", image=(lambda m: f"/apps/{app['id']}/" + (m["banner"] or "icon.png"))(media(app['id'])))
+    kind = "game" if "game" in app.get("about", "").lower() else "app"
+    where = "Android and iPhone" if app.get("app_store") else "Android"
+    title = next(t for t in (f"{app['name']}: {app['tagline']} ({where} {kind})", f"{app['name']}: {app['tagline']}",
+                             f"{app['name']}, an {where} {kind} by wonderperk") if len(t) <= 72)
+    return page(title, blurb(app.get("about", app["tagline"])), body, 1,
+                app.get("accent", "#e0a36a"), path=f"{app['id']}/",
+                image=f"/apps/{app['id']}/" + (m["banner"] or "icon.png"),
+                ld=[app_ld(app, m), STUDIO, crumbs(f"{app['id']}/", app["name"])])
 
 
 def reading_page(app, title, text, updated, depth=2):
@@ -632,7 +704,8 @@ def privacy_page(app):
     text = (ROOT / app["privacy"]).read_text(encoding="utf-8")
     body = reading_page(app, "Privacy Policy", text, app["privacy_updated"])
     return page(f"{app['name']} Privacy Policy", f"Privacy policy for {app['name']}.", body, 2,
-                app.get("accent", "#e0a36a"), path=f"{app['id']}/privacy/", image=f"/apps/{app['id']}/icon.png")
+                app.get("accent", "#e0a36a"), path=f"{app['id']}/privacy/", image=f"/apps/{app['id']}/icon.png",
+                ld=[crumbs(f"{app['id']}/privacy/", app["name"], "Privacy policy")])
 
 
 # Optional extra pages: apps.json key -> (folder under <id>/, link label, page title).
@@ -653,7 +726,8 @@ def extra_page(app, key):
     updated = app.get(f"{key}_updated", app["privacy_updated"])
     body = reading_page(app, title, text, updated)
     return page(f"{app['name']} {title}", f"{title} for {app['name']}.", body, 2,
-                app.get("accent", "#e0a36a"), path=f"{app['id']}/{slug}/", image=f"/apps/{app['id']}/icon.png")
+                app.get("accent", "#e0a36a"), path=f"{app['id']}/{slug}/", image=f"/apps/{app['id']}/icon.png",
+                ld=[crumbs(f"{app['id']}/{slug}/", app["name"], title)])
 
 
 def extra_links(app):
@@ -686,8 +760,11 @@ def concept_page(cid, c):
 <div class="glass prose rv">{rest}</div>
 {MAKER % {"name": name}}
 </section>"""
-    return page(f"{c['name']} by wonderperk", c["description"], body, 1, c["accent"],
-                path=f"{cid}/", image=f"/apps/{cid}/icon.png")
+    return page(f"{c['name']}: {c['tagline']} (app concept by Victor Folorunso)", blurb(c["description"]), body, 1, c["accent"],
+                path=f"{cid}/", image=f"/apps/{cid}/icon.png",
+                ld=[{"@type": "CreativeWork", "name": c["name"], "description": " ".join(c["description"].split()),
+                     "url": SITE + cid + "/", "image": ORIGIN + "/apps/" + cid + "/icon.png", "author": VICTOR},
+                    crumbs(f"{cid}/", c["name"])])
 
 
 def hub_card(href, name, icon, tagline, accent, chips, stage, go):
@@ -733,7 +810,12 @@ def index_page(data):
 <div class="app-grid">
 {''.join(shelf)}</div>
 <p class="hub-note glass rv">Like trying apps before anyone else? <a href="https://groups.google.com/g/{data['testers_group']}">Join the wonderperk testers</a>: one Google group covers every new Android app.</p>"""
-    out = page("Apps by Folorunso Victor (wonderperk)", "Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.", body, 0, path="")
+    hub = {"@type": "CollectionPage", "url": SITE, "name": "Apps and games by Victor Folorunso (wonderperk)", "author": VICTOR,
+           "mainEntity": {"@type": "ItemList", "itemListElement": [
+               {"@type": "ListItem", "position": i + 1, "url": SITE + a["id"] + "/", "name": a["name"]} for i, a in enumerate(data["apps"])]}}
+    out = page("Apps and games by Victor Folorunso (wonderperk) for Android and iPhone",
+               "Games and apps designed and built by Folorunso Victor, under the studio name wonderperk.", body, 0, path="",
+               ld=[hub, STUDIO])
     return out
 
 
@@ -754,6 +836,14 @@ def main():
         (ROOT / cid / "index.html").write_text(concept_page(cid, c), encoding="utf-8")
         print(f"built {cid}/ (concept)")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    pages = [""]
+    for app in data["apps"]:
+        pages += [f"{app['id']}/", f"{app['id']}/privacy/"]
+        pages += [f"{app['id']}/{slug}/" for key, (slug, _, _) in EXTRA_PAGES.items() if app.get(key)]
+    pages += [f"{cid}/" for cid in concepts()]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
