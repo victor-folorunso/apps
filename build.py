@@ -345,7 +345,7 @@ def app_store_box(app, name):
     if not app.get("app_store"):
         return ""
     track = ' data-track="app_store"' if app.get("track_url") else ""
-    return f"""<div class="short" style="margin:12px 0;border-color:var(--accent)">&#63743; <b>On iPhone?</b>
+    return f"""<div class="short" style="margin:12px 0;border-color:var(--accent)"><b>On iPhone?</b>
 {name} is on the App Store.
 <a class="button" href="{html.escape(app['app_store'])}"{track}>Get it on the App Store</a></div>"""
 
@@ -529,11 +529,11 @@ public release.</p>"""
     # Store buttons: the real, public ways to get it.
     btns = []
     if app.get("app_store"):
-        btns.append(f'<a class="btn btn-store" href="{html.escape(app["app_store"])}"{track("app_store")}>&#63743; App Store</a>')
+        btns.append(f'<a class="btn btn-store" href="{html.escape(app["app_store"])}"{track("app_store")}>App Store</a>')
     if app["status"] == "live":
         # data-play: the tracking script adds an install referrer (where the
         # visitor came from, and any invite code) so the app can read it.
-        btns.append(f'<a class="btn btn-store" href="{play}" data-play{track("get")}>&#9654; Google Play</a>')
+        btns.append(f'<a class="btn btn-store" href="{play}" data-play{track("get")}>Google Play</a>')
     hint = ""
     if app["status"] == "testing":
         hint = f'<p class="test-hint"><a class="quiet-link" href="#test">{"Or try the Android test version" if btns else "Try the Android test version"} &darr;</a></p>'
