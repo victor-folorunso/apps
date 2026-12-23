@@ -97,6 +97,8 @@ def app_ld(app, m):
     """What the app is, for Google: a free mobile app or game, on which stores, by whom."""
     play = f"https://play.google.com/store/apps/details?id={app['package']}"
     stores = ([play] if app["status"] == "live" else []) + ([app["app_store"]] if app.get("app_store") else [])
+    if app.get("browser_url"):
+        stores.append(app["browser_url"])
     systems = ["Android"] + (["iOS"] if app.get("app_store") else [])
     game = "game" in app.get("about", "").lower()
     d = {"@type": ["MobileApplication", "VideoGame"] if game else "MobileApplication",
@@ -622,6 +624,8 @@ public release.</p>"""
         # data-play: the tracking script adds an install referrer (where the
         # visitor came from, and any invite code) so the app can read it.
         btns.append(f'<a class="btn btn-store" href="{play}" data-play{track("get")}>Google Play</a>')
+    if app.get("browser_url"):  # a version that plays in the browser (e.g. on Game Jolt)
+        btns.append(f'<a class="btn btn-store" href="{html.escape(app["browser_url"])}"{track("browser")}>Play in browser</a>')
     hint = ""
     if app["status"] == "testing":
         hint = f'<p class="test-hint"><a class="quiet-link" href="#test">{"Or try the Android test version" if btns else "Try the Android test version"} &darr;</a></p>'
