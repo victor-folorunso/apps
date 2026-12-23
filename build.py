@@ -163,7 +163,9 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
     <nav class="site-nav" aria-label="Site">
       <a href="/apps/"{cur("apps")}>Apps</a>
       <a href="/websites/">Websites</a>
-      <a href="/#contact">Contact</a>
+      <a href="/blog/">Blog</a>
+      <a href="/about/">About</a>
+      <a class="nav-contact" href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -173,7 +175,7 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
 <footer class="site-foot">
   <div class="wrap">
     <span><a href="/apps/">All apps</a> &middot; &copy; wonderperk</span>
-    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a></span>
+    <span><a href="/">Home</a> &middot; <a href="/websites/">Websites</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/about/">About</a></span>
   </div>
 </footer>
 {REVEAL}
