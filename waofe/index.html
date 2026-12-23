@@ -3,12 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAOFE by wonderperk</title>
-<meta name="description" content="Water. Air. Ordinary. Fire. Earth. Pick your element and fight.">
+<title>WAOFE: Water. Air. Ordinary. Fire. Earth. Pick your element and fight.</title>
+<meta name="description" content="A 3D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers.">
 <meta name="theme-color" content="#0a0b12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap"></noscript>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/touch-icon.png">
+<link rel="canonical" href="https://victor-folorunso.github.io/apps/waofe/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victor-folorunso.github.io/apps/waofe/">
+<meta property="og:site_name" content="wonderperk">
+<meta property="og:title" content="WAOFE: Water. Air. Ordinary. Fire. Earth. Pick your element and fight.">
+<meta property="og:description" content="A 3D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers.">
+<meta property="og:image" content="https://victor-folorunso.github.io/apps/waofe/icon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MobileApplication",
+    "VideoGame"
+   ],
+   "@id": "https://victor-folorunso.github.io/apps/waofe/#app",
+   "name": "WAOFE",
+   "url": "https://victor-folorunso.github.io/apps/waofe/",
+   "description": "A 3D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers. Fight through the Story, the AI, a friend nearby, or players online: ranked, the Seal and Infinity. No sign-up and no ads.",
+   "image": "https://victor-folorunso.github.io/apps/waofe/icon.png",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Android",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://victor-folorunso.github.io/#victor"
+   },
+   "publisher": {
+    "@id": "https://victor-folorunso.github.io/apps/#wonderperk"
+   },
+   "gamePlatform": [
+    "Android"
+   ],
+   "screenshot": [
+    "https://victor-folorunso.github.io/apps/waofe/shots/shot-1.jpg",
+    "https://victor-folorunso.github.io/apps/waofe/shots/shot-2.jpg",
+    "https://victor-folorunso.github.io/apps/waofe/shots/shot-3.jpg",
+    "https://victor-folorunso.github.io/apps/waofe/shots/shot-4.jpg"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://victor-folorunso.github.io/apps/#wonderperk",
+   "name": "wonderperk",
+   "url": "https://victor-folorunso.github.io/apps/",
+   "founder": {
+    "@type": "Person",
+    "@id": "https://victor-folorunso.github.io/#victor",
+    "name": "Folorunso Victor Wonderful",
+    "url": "https://victor-folorunso.github.io/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Victor Folorunso",
+     "item": "https://victor-folorunso.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Apps",
+     "item": "https://victor-folorunso.github.io/apps/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "WAOFE",
+     "item": "https://victor-folorunso.github.io/apps/waofe/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/pages.css">
 <style>:root { --accent:#F07A2E; } 
@@ -39,7 +125,7 @@ h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
 <div class="rv in">
 <div class="id"><img src="icon.png" alt=""><h1>WAOFE</h1></div>
 <p class="tagline">Water. Air. Ordinary. Fire. Earth. Pick your element and fight.</p>
-<p class="about">A 2.5D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers, and fight the AI or a friend on the same Wi-Fi. No account, and ads only if you ask for a video.</p>
+<p class="about">A 3D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers. Fight through the Story, the AI, a friend nearby, or players online: ranked, the Seal and Infinity. No sign-up and no ads.</p>
 <div class="chips"><a class="chip soft" href="#test"><span class="dot"></span>Testing on Android</a></div>
 <div class="btns"></div><p class="test-hint"><a class="quiet-link" href="#test">Try the Android test version &darr;</a></p>
 </div>
@@ -49,7 +135,7 @@ h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
 <button class="gal-btn prev" type="button" aria-label="Previous" onclick="document.getElementById('gal').scrollBy({left:-320,behavior:'smooth'})">&larr;</button>
 <button class="gal-btn next" type="button" aria-label="Next" onclick="document.getElementById('gal').scrollBy({left:320,behavior:'smooth'})">&rarr;</button></div>
 <section class="app-story">
-<div class="glass prose rv"><h3>About WAOFE</h3><p>A 2.5D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers, and fight the AI or a friend on the same Wi-Fi. No account, and ads only if you ask for a video.</p></div>
+<div class="glass prose rv"><h3>About WAOFE</h3><p>A 3D elemental fighting game: choose Water, Air, Ordinary, Fire or Earth, each with its own powers. Fight through the Story, the AI, a friend nearby, or players online: ranked, the Seal and Infinity. No sign-up and no ads.</p></div>
 <div class="glass maker rv">
 <div class="who"><img src="/assets/avatar.jpg" alt="Folorunso Victor"><div><b>Folorunso Victor</b><div class="dim" style="font-size:.9rem">Designed and built it, end to end</div></div></div>
 <h3>Want an app like WAOFE?</h3>
@@ -243,7 +329,7 @@ installed for two weeks: Google counts testers before the public release.</p>
   });
 })();
 </script>
-<p class="more-links"><a href="privacy/">Privacy policy</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
+<p class="more-links"><a href="privacy/">Privacy policy</a> &middot; <a href="support/">Help and support</a> &middot; Contact: <a href="mailto:victorfolorunsoofficial@gmail.com">victorfolorunsoofficial@gmail.com</a></p>
 </main>
 <footer class="site-foot">
   <div class="wrap">
