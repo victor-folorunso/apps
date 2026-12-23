@@ -29,13 +29,13 @@ SITE = "https://victor-folorunso.github.io/apps/"
 # victor-folorunso.github.io repo (same site, so the same domain). LEGACY keeps
 # the class names the tester steps were tuned on (.button, .short, .step...).
 LEGACY = """
-h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
+h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--ink-accent, var(--accent)); }
 .button { display:block; text-align:center; padding:15px; margin-top:12px; border-radius:14px;
           background:var(--accent); color:#1a0f07; font-weight:700; font-size:1.05rem; text-decoration:none; }
 .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
 .short { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
 .step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
-.step .n { font-weight:700; color:var(--accent); }
+.step .n { font-weight:700; color:var(--ink-accent, var(--accent)); }
 .badge { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); margin-left:6px; vertical-align:middle; }
 """
 
@@ -144,6 +144,7 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta name="theme-color" content="#0a0b12">
+<script src="/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -160,6 +161,7 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
 <header class="site-bar">
   <div class="wrap">
     <a class="site-name" href="/">Victor<span class="full"> Folorunso</span></a>
+    <div class="bar-end">
     <nav class="site-nav" aria-label="Site">
       <a href="/apps/"{cur("apps")}>Apps</a>
       <a href="/websites/">Websites</a>
@@ -167,6 +169,8 @@ def page(title, description, body, depth, accent="#e0a36a", nav="apps", path="",
       <a href="/about/">About</a>
       <a class="nav-contact" href="/#contact">Contact</a>
     </nav>
+    <button class="theme-btn" type="button" aria-label="Switch to light theme"><span aria-hidden="true"></span></button>
+    </div>
   </div>
 </header>
 <main class="wrap">
@@ -193,7 +197,7 @@ INAPP_TIP = r"""
 <div style="opacity:.9">You opened it inside TikTok, Instagram or Facebook, where joining the testers
 doesn&#39;t work.</div>
 <a class="button" id="open-browser" href="#" data-track="open_browser"
-style="background:#fff;color:var(--accent);font-size:1.1rem;margin-top:14px">Open in browser</a>
+style="background:#fff;color:var(--ink-accent, var(--accent));font-size:1.1rem;margin-top:14px">Open in browser</a>
 <div style="opacity:.85;font-size:.9rem;margin-top:10px">Not working? Tap <b>&#8942;</b> or <b>&hellip;</b>
 at the top right, then <b>Open in browser</b>.</div></div>
 <!-- Plain fallback for everyone: the banner above relies on recognising the
@@ -321,7 +325,7 @@ GUIDED_STYLE = """
 .gstep[data-state="done"] .num { background:#3aa76d; color:#fff; font-size:0; }
 .gstep[data-state="done"] .num::after { content:"✓"; font-size:1.4rem; }
 .gstep[data-state="done"] .timer, .gstep[data-state="done"] .here { display:none; }
-.gstep .here { display:none; font-size:.8rem; font-weight:800; letter-spacing:.08em; color:var(--accent); }
+.gstep .here { display:none; font-size:.8rem; font-weight:800; letter-spacing:.08em; color:var(--ink-accent, var(--accent)); }
 .gstep[data-state="now"] .here { display:block; }
 .timer { margin-top:12px; }
 .timer .clock { font-size:2.2rem; font-weight:800; font-variant-numeric:tabular-nums; }
