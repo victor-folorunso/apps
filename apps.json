@@ -110,6 +110,20 @@
       "after_install": "Open Lineup and play the first case. No sign-up needed.",
       "wait_tip": true,
       "inapp_tip": true
+    },
+    {
+      "id": "cobratts",
+      "name": "Cobra TTS",
+      "package": "com.wonderperk.cobratts",
+      "status": "soon",
+      "tagline": "Your books and PDFs, read aloud. Free and offline.",
+      "about": "Cobra reads PDFs, books, articles and notes aloud in natural voices that run on your iPhone. 70 voices, no account, no ads, no limits. Free and open source.",
+      "icon": "cobratts/icon.png",
+      "accent": "#3DF2B0",
+      "privacy": "privacy/cobratts.html",
+      "privacy_updated": "24 December 2026",
+      "support": "support/cobratts.html",
+      "support_updated": "24 December 2026"
     }
   ]
 }

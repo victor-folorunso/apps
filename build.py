@@ -845,13 +845,32 @@ def index_page(data):
     return out
 
 
+def soon_page(app):
+    """An app that is not in any store yet ("status": "soon"): what it is, and its links."""
+    name = html.escape(app["name"])
+    body = f"""
+<section class="app-hero">
+<div class="rv in">
+<div class="id"><img src="icon.png" alt=""><h1>{name}</h1></div>
+<p class="tagline">{html.escape(app['tagline'])}</p>
+<p class="about">{html.escape(app['about'])}</p>
+</div>
+<div class="hero-visual rv in"><img class="big-icon" src="icon.png" alt=""></div>
+</section>
+<p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)}</p>"""
+    return page(f"{app['name']}: {app['tagline']}", blurb(app["about"]), body, 1, app.get("accent", "#e0a36a"),
+                path=f"{app['id']}/", image=f"/apps/{app['id']}/icon.png", ld=[crumbs(f"{app['id']}/", app["name"])])
+
+
 def main():
     data = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
-    (ROOT / "index.html").write_text(index_page(data), encoding="utf-8")
+    # "soon" apps have their own pages (Apple asks for them before release) but are not listed
+    listed = {**data, "apps": [a for a in data["apps"] if a["status"] != "soon"]}
+    (ROOT / "index.html").write_text(index_page(listed), encoding="utf-8")
     for app in data["apps"]:
         folder = ROOT / app["id"]
         (folder / "privacy").mkdir(parents=True, exist_ok=True)
-        (folder / "index.html").write_text(app_page(app, data), encoding="utf-8")
+        (folder / "index.html").write_text(soon_page(app) if app["status"] == "soon" else app_page(app, data), encoding="utf-8")
         (folder / "privacy" / "index.html").write_text(privacy_page(app), encoding="utf-8")
         for key, (slug, _, _) in EXTRA_PAGES.items():
             if app.get(key):
