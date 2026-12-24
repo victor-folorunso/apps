@@ -761,7 +761,7 @@ def concept_page(cid, c):
 <div class="id"><img src="icon.png" alt=""><h1>{name}</h1></div>
 <p class="tagline">{html.escape(c['tagline'])}</p>
 <div class="about">{c['intro']}</div>
-<div class="chips" style="margin-top:20px"><span class="chip soft"><span class="dot"></span>Concept project</span></div>
+<div class="chips" style="margin-top:20px"><span class="chip soft"><span class="dot"></span>{c.get('label', 'Concept project')}</span></div>
 </div>
 <div class="hero-visual rv in"><div class="reel-phone"><div class="phone"><video src="showcase.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
 <p class="dim" style="text-align:center;font-size:.85rem;margin-top:12px">{c['caption']}</p></div></div>
@@ -770,7 +770,7 @@ def concept_page(cid, c):
 <div class="glass prose rv">{rest}</div>
 {MAKER % {"name": name}}
 </section>"""
-    return page(f"{c['name']}: {c['tagline']} (app concept by Victor Folorunso)", blurb(c["description"]), body, 1, c["accent"],
+    return page(f"{c['name']}: {c['tagline'].rstrip('.') if c.get('label') else c['tagline']} ({c.get('label', 'app concept').lower()} by Victor Folorunso)", blurb(c["description"]), body, 1, c["accent"],
                 path=f"{cid}/", image=f"/apps/{cid}/icon.png",
                 ld=[{"@type": "CreativeWork", "name": c["name"], "description": " ".join(c["description"].split()),
                      "url": SITE + cid + "/", "image": ORIGIN + "/apps/" + cid + "/icon.png", "author": VICTOR},
@@ -807,7 +807,7 @@ def index_page(data):
     for cid, c in concepts().items():
         stage = f'<div class="fan" style="width:130px"><div class="phone" style="width:130px;transform:translateY(-10px) rotate(-4deg)"><img src="{cid}/poster.jpg" alt="" loading="lazy"></div></div>'
         shelf.append(hub_card(f"{cid}/", c["name"], f"{cid}/icon.png", c["tagline"], c["accent"],
-                              '<div class="chips"><span class="chip soft"><span class="dot"></span>Concept project</span></div>', stage, "See the recording"))
+                              f'<div class="chips"><span class="chip soft"><span class="dot"></span>{c.get("label", "Concept project")}</span></div>', stage, "See the recording"))
     body = f"""
 <div class="pg-head rv in">
 <p class="eyebrow">Apps</p>
