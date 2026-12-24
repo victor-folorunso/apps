@@ -752,6 +752,22 @@ def concepts():
     return json.loads((ROOT / "concepts" / "concepts.json").read_text(encoding="utf-8"))
 
 
+def concept_shots(cid, c):
+    """Pictures under the recording: "shots" in concepts.json, file in <id>/shots/ -> caption."""
+    if not c.get("shots"):
+        return ""
+    figs = ""
+    for f, cap in c["shots"].items():
+        with Image.open(ROOT / cid / "shots" / f) as im:
+            w, h = im.size
+        cap = html.escape(cap)
+        figs += (f'<figure><div class="phone" style="aspect-ratio:{w}/{h}"><img src="shots/{f}" alt="{html.escape(c["name"])}: {cap}" loading="lazy" width="{w}" height="{h}"></div>'
+                 f'<figcaption>{cap}</figcaption></figure>')
+    note = f'<p class="dim" style="text-align:center;font-size:.85rem;margin:0">{html.escape(c["shots_note"])}</p>' if c.get("shots_note") else ""
+    return f"""<div class="gallery-wrap rv"><div class="gallery" tabindex="0" role="group" aria-label="Pictures" style="justify-content:safe center">{figs}</div>{note}</div>
+"""
+
+
 def concept_page(cid, c):
     rest = (ROOT / "concepts" / f"{cid}.html").read_text(encoding="utf-8").replace("<h2>", "<h3>").replace("</h2>", "</h3>")
     name = html.escape(c["name"])
@@ -766,7 +782,7 @@ def concept_page(cid, c):
 <div class="hero-visual rv in"><div class="reel-phone"><div class="phone"><video src="showcase.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
 <p class="dim" style="text-align:center;font-size:.85rem;margin-top:12px">{c['caption']}</p></div></div>
 </section>
-<section class="app-story">
+{concept_shots(cid, c)}<section class="app-story">
 <div class="glass prose rv">{rest}</div>
 {MAKER % {"name": name}}
 </section>"""

@@ -30,6 +30,13 @@
     "accent": "#5fc4b8",
     "label": "Prototype",
     "intro": "<p>It started as a childhood game: pour a bowl of water back into the bucket so\nsmoothly that the stream looks like glass. The phone reads how steady your hand\nis, and the water answers in how it looks and sounds.</p>",
-    "caption": "Recorded on my iPhone. Turn the sound on."
+    "caption": "Recorded on my iPhone. Turn the sound on.",
+    "shots": {
+      "shot-1-glass-stream.jpg": "A steady hand: clear glass",
+      "shot-3-shaky-splash.jpg": "A shaky hand: splashes",
+      "shot-2-steady-pour.jpg": "Early on, with a short fall",
+      "shot-4-long-fall.jpg": "Nearly empty, and it breaks"
+    },
+    "shots_note": "Captured from the app in an emulator, with the tilt simulated."
   }
 }
