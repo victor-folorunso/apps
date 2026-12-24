@@ -50,6 +50,12 @@
    },
    "gamePlatform": [
     "Android"
+   ],
+   "screenshot": [
+    "https://victor-folorunso.github.io/apps/lineup/shots/shot-1-home.jpg",
+    "https://victor-folorunso.github.io/apps/lineup/shots/shot-2-see-his-face-once.jpg",
+    "https://victor-folorunso.github.io/apps/lineup/shots/shot-3-pick-him-out.jpg",
+    "https://victor-folorunso.github.io/apps/lineup/shots/shot-4-say-how-sure-you-are.jpg"
    ]
   },
   {
@@ -121,7 +127,7 @@ h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--ink-accent, var(--accent))
 </header>
 <main class="wrap">
 
-<section class="app-hero">
+<section class="app-hero dup">
 <div class="rv in">
 <div class="id"><img src="icon.png" alt=""><h1>Lineup</h1></div>
 <p class="tagline">You saw the face for a second. Now pick it out.</p>
@@ -129,9 +135,11 @@ h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--ink-accent, var(--accent))
 <div class="chips"><a class="chip soft" href="#test"><span class="dot"></span>Testing on Android</a></div>
 <div class="btns"></div><p class="test-hint"><a class="quiet-link" href="#test">Try the Android test version &darr;</a></p>
 </div>
-<div class="hero-visual rv in"><div class="phone banner"><img src="shots/banner.jpg" alt="Lineup"></div></div>
+<div class="hero-visual rv in"><div class="phone back"><img src="shots/shot-2-see-his-face-once.jpg" alt="" loading="lazy"></div><div class="phone"><img src="shots/shot-1-home.jpg" alt="Lineup: Home" loading="lazy"></div></div>
 </section>
-
+<div class="gallery-wrap rv"><div class="gallery" id="gal"><figure class=""><div class="phone"><img src="shots/shot-1-home.jpg" alt="Lineup: Home" loading="lazy"></div><figcaption>Home</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-2-see-his-face-once.jpg" alt="Lineup: See his face once" loading="lazy"></div><figcaption>See his face once</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-3-pick-him-out.jpg" alt="Lineup: Pick him out" loading="lazy"></div><figcaption>Pick him out</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-4-say-how-sure-you-are.jpg" alt="Lineup: Say how sure you are" loading="lazy"></div><figcaption>Say how sure you are</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-5-read-how-it-ended.jpg" alt="Lineup: Read how it ended" loading="lazy"></div><figcaption>Read how it ended</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-6-choose-what-you-do.jpg" alt="Lineup: Choose what you do" loading="lazy"></div><figcaption>Choose what you do</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-7-chapter-1-case-board.jpg" alt="Lineup: Chapter 1 case board" loading="lazy"></div><figcaption>Chapter 1 case board</figcaption></figure><figure class=""><div class="phone"><img src="shots/shot-8-rank-and-badges.jpg" alt="Lineup: Rank and badges" loading="lazy"></div><figcaption>Rank and badges</figcaption></figure></div>
+<button class="gal-btn prev" type="button" aria-label="Previous" onclick="document.getElementById('gal').scrollBy({left:-320,behavior:'smooth'})">&larr;</button>
+<button class="gal-btn next" type="button" aria-label="Next" onclick="document.getElementById('gal').scrollBy({left:320,behavior:'smooth'})">&rarr;</button></div>
 <section class="app-story">
 <div class="glass prose rv"><h3>About Lineup</h3><p>An eyewitness game: see a face for a moment, look through mugshots, then pick the culprit out of a lineup, or say they aren&#x27;t there. Chapters of connected cases, a different witness every time. No account, no ads.</p></div>
 <div class="glass maker rv">
