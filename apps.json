@@ -124,6 +124,25 @@
       "privacy_updated": "24 December 2026",
       "support": "support/cobratts.html",
       "support_updated": "24 December 2026"
+    },
+    {
+      "id": "areyouabear",
+      "name": "Are You a Bear?",
+      "package": "com.wonderperk.areyouabear",
+      "icon": "areyouabear/icon.png",
+      "status": "soon",
+      "tagline": "Hide as an animal. Find theirs first.",
+      "about": "A guessing duel: you both pick a secret animal and take turns asking yes or no questions. Play someone new, a friend with a code, or today's animal. No ads.",
+      "accent": "#FFC93A",
+      "guided_steps": true,
+      "inapp_tip": true,
+      "wait_tip": true,
+      "after_install": "Open Are You a Bear? and tap Today to find your first animal. No sign-up needed.",
+      "support": "support/areyouabear.html",
+      "privacy": "privacy/areyouabear.html",
+      "privacy_updated": "24 December 2026",
+      "terms": "terms/areyouabear.html",
+      "delete_account": "delete-account/areyouabear.html"
     }
   ]
 }
