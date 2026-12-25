@@ -914,5 +914,26 @@ def main():
         + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 
 
+# Pages are about the app, not the tools used to make it. Privacy and terms
+# pages are left out: they must name the companies that receive data.
+TOOL_NAMES = re.compile(
+    r"claude|anthropic|chat ?gpt|openai|codex|copilot|cursor ai|gemini|vibe[- ]?cod|ai slop|"
+    r"\b(ai|coding) agents?\b|\ban agent\b|\b(built|made|written|coded|developed|designed|created) "
+    r"(\w+ )?(with|by|using) (an )?ai\b|\bai (wrote|built|coded|made|designed)\b", re.I)
+
+
+def check_copy():
+    bad = []
+    for path in sorted(ROOT.rglob("*.html")):
+        parts = path.relative_to(ROOT).parts
+        if "privacy" in parts or "terms" in parts or parts[0].startswith("."):
+            continue
+        text = " ".join(path.read_text(encoding="utf-8").split())
+        bad += [f"  {'/'.join(parts)}: \"{m.group(0)}\"" for m in TOOL_NAMES.finditer(text)]
+    if bad:
+        raise SystemExit("Write about the app, not the tools used to make it. Don't publish yet:\n" + "\n".join(bad))
+
+
 if __name__ == "__main__":
     main()
+    check_copy()
