@@ -485,7 +485,7 @@ If it says you&#39;re not a tester, wait a few more minutes and try again.</div>
 
 <div class="gstep" id="g4" data-state="later"><div class="num">4</div><div class="gbody">
 <div class="here">DO THIS NOW</div>
-<div class="gtitle">Open it and sign in</div>
+<div class="gtitle">{html.escape(app.get("after_install_title", "Open it and sign in"))}</div>
 <div class="gtext">{after}</div>
 <div id="ref-box" style="display:none;margin-top:12px">A friend invited you: enter invite code
 <b id="ref-code" style="letter-spacing:.08em"></b> on the profile step.
