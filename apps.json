@@ -105,8 +105,9 @@
       "wait_tip": true,
       "after_install": "Open WAOFE, tap Fight and pick an element. New? Tap Training first. No sign-up needed.",
       "support": "support/waofe.html",
+      "support_updated": "18 December 2026",
       "privacy": "privacy/waofe.html",
-      "privacy_updated": "18 December 2026"
+      "privacy_updated": "25 December 2026"
     },
     {
       "id": "lineup",
