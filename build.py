@@ -541,6 +541,26 @@ def story(app):
     return m.group(1).strip().replace("<h2>", "<h3>").replace("</h2>", "</h3>")
 
 
+def progress(app):
+    """"How it changed": dated pictures from first idea to now, oldest first.
+    "progress" in apps.json: [{"file": under <id>/, "date", "caption"}]."""
+    if not app.get("progress"):
+        return ""
+    figs = ""
+    for s in app["progress"]:
+        with Image.open(ROOT / app["id"] / s["file"]) as im:
+            w, h = im.size
+        cap = html.escape(s["caption"])
+        figs += (f'<figure class="land"><div class="phone land" style="aspect-ratio:{w}/{h}"><img src="{s["file"]}" alt="{html.escape(app["name"])}, {html.escape(s["date"])}: {cap}" loading="lazy" width="{w}" height="{h}"></div>'
+                 f'<figcaption><b>{html.escape(s["date"])}</b><br>{cap}</figcaption></figure>')
+    more = f' <a href="{html.escape(app["progress_post"])}">Read the whole story</a>.' if app.get("progress_post") else ""
+    return f"""<div class="pg-sec rv"><h2>How it changed</h2><p>{html.escape(app.get("progress_note", ""))}{more}</p></div>
+<div class="gallery-wrap rv"><div class="gallery" id="prog" tabindex="0" role="group" aria-label="How {html.escape(app["name"])} changed">{figs}</div>
+<button class="gal-btn prev" type="button" aria-label="Earlier" onclick="document.getElementById('prog').scrollBy({{left:-420,behavior:'smooth'}})">&larr;</button>
+<button class="gal-btn next" type="button" aria-label="Later" onclick="document.getElementById('prog').scrollBy({{left:420,behavior:'smooth'}})">&rarr;</button></div>
+"""
+
+
 def phone(src, land=False, cls="", video=None, poster=None, alt=""):
     kind = "phone land" if land else "phone"
     inner = (f'<video src="{video}" poster="{poster or ""}" autoplay muted loop playsinline preload="metadata"></video>'
@@ -645,8 +665,11 @@ public release.</p>"""
     shots = m["shots"]
     if m["video"]:
         poster = next((s["src"] for s in shots if not s["land"]), "")
-        visual = phone(None, video=m["video"], poster=poster)
-        if len(shots) > 1:
+        wide = bool(shots) and not poster  # a game played sideways
+        if wide:
+            poster = "press/poster.jpg" if (ROOT / app["id"] / "press/poster.jpg").exists() else shots[0]["src"]
+        visual = phone(None, land=wide, video=m["video"], poster=poster)
+        if len(shots) > 1 and not wide:
             visual = phone(shots[1]["src"], cls="back") + visual
     elif shots and not shots[0]["land"]:
         visual = (phone(shots[1]["src"], cls="back") if len(shots) > 1 else "") + phone(shots[0]["src"], alt=f"{app['name']}: {shots[0]['caption']}")
@@ -685,7 +708,7 @@ public release.</p>"""
 <div class="glass prose rv">{about}</div>
 {MAKER % {"name": name}}
 </section>
-{promo}
+{progress(app)}{promo}
 {test_panel(app, name, how)}
 <p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
     if app.get("track_url"):
