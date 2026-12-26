@@ -652,6 +652,8 @@ public release.</p>"""
         btns.append(f'<a class="btn btn-store" href="{play}" data-play{track("get")}>Google Play</a>')
     if app.get("browser_url"):  # a version that plays in the browser (e.g. on Game Jolt)
         btns.append(f'<a class="btn btn-store" href="{html.escape(app["browser_url"])}"{track("browser")}>Play in browser</a>')
+    if app.get("puzzle"):  # a light page of its own to try the game on, made by the app's own repo
+        btns.append(f'<a class="btn btn-store" href="{html.escape(app["puzzle"]["path"])}"{track("puzzle")}>{html.escape(app["puzzle"]["label"])}</a>')
     hint = ""
     if app["status"] == "testing":
         hint = f'<p class="test-hint"><a class="quiet-link" href="#test">{"Or try the Android test version" if btns else "Try the Android test version"} &darr;</a></p>'
@@ -907,6 +909,8 @@ def main():
     pages = [""]
     for app in data["apps"]:
         pages += [f"{app['id']}/", f"{app['id']}/privacy/"]
+        if app.get("puzzle"):
+            pages.append(f"{app['id']}/{app['puzzle']['path']}")
         pages += [f"{app['id']}/{slug}/" for key, (slug, _, _) in EXTRA_PAGES.items() if app.get(key)]
     pages += [f"{cid}/" for cid in concepts()]
     (ROOT / "sitemap.xml").write_text(

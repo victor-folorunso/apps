@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINKING Daily Rune: today's one-move puzzle</title>
+<meta name="description" content="One board, one move, three tries. A new strategy puzzle every day, free in your browser, from the board game LINKING.">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://victor-folorunso.github.io/apps/linking/rune/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victor-folorunso.github.io/apps/linking/rune/">
+<meta property="og:site_name" content="LINKING">
+<meta property="og:title" content="Can you solve today's rune?">
+<meta property="og:description" content="One board, one move, three tries. A new puzzle every day.">
+<meta property="og:image" content="https://victor-folorunso.github.io/apps/linking/rune/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6836969551">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+@font-face { font-family:Cinzel; src:url(fonts/cinzel.woff) format("woff"); font-weight:400 900; font-display:swap; }
+@font-face { font-family:Logo; src:url(fonts/logo.woff) format("woff"); font-display:swap; }
+@font-face { font-family:Nunito; src:url(fonts/nunito.woff) format("woff"); font-weight:200 1000; font-display:swap; }
+@font-face { font-family:Runic; src:url(fonts/runic.woff) format("woff"); font-display:swap; }
+* { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
+html { background:#101216; color:#e8dcc4; font:600 17px/1.45 Nunito, system-ui, sans-serif; }
+body { min-height:100svh; display:flex; flex-direction:column; align-items:center; padding:14px 14px 40px;
+  background:radial-gradient(90% 60% at 50% 30%, #1d2027, #101216); }
+main { width:100%; max-width:460px; display:flex; flex-direction:column; gap:12px; }
+header { text-align:center; }
+.logo { font:32px/1.1 Logo, serif; letter-spacing:.02em; }
+.logo b { font-weight:400; color:#5fb0ff; } .logo i { font-style:normal; color:#ff6a33; }
+h1 { font:700 17px/1.4 Cinzel, Nunito, serif; color:#f0b57c; letter-spacing:.06em; }
+.goal { text-align:center; min-height:50px; text-wrap:balance; }
+.boardwrap { position:relative; }
+svg.board { display:block; width:100%; max-height:62svh; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+.pawn { transition:transform .24s cubic-bezier(.3,.7,.3,1), opacity .2s; }
+.pawn.home { transition:transform .6s cubic-bezier(.5,0,.3,1); }
+.pawn.mine { cursor:pointer; }
+.lift { filter:brightness(1.35); }
+.dot { cursor:pointer; }
+.status { text-align:center; min-height:26px; color:#b3a992; }
+.status.bad { color:#ff8a5c; } .status.good { color:#7fd49a; }
+.tries { display:flex; justify-content:center; gap:8px; }
+.tries span { width:26px; height:26px; border-radius:7px; background:#262a31; border:1px solid #3a3f48; }
+.tries .miss { background:#c8442a; } .tries .hit { background:#3f9e5c; }
+.how { display:flex; gap:14px; align-items:center; background:#1b1e24; border:1px solid #3a3f48; border-radius:14px; padding:12px 14px; font-size:15px; color:#b3a992; }
+.how svg { width:96px; flex:none; }
+#result { display:none; flex-direction:column; gap:10px; text-align:center; background:#1b1e24; border:1px solid #8a5a33; border-radius:18px; padding:20px 18px; }
+#result.on { display:flex; animation:rise .4s ease-out; }
+@keyframes rise { from { opacity:0; transform:translateY(16px); } }
+#result h2 { font:700 27px/1.2 Cinzel, Nunito, serif; }
+#result p { color:#b3a992; }
+a.btn, button.btn { display:block; width:100%; padding:15px; border-radius:14px; border:1px solid #c07a45; text-decoration:none; text-align:center;
+  font:700 16px/1.2 Cinzel, Nunito, serif; letter-spacing:.03em; color:#1a0f07; background:linear-gradient(#f0b57c,#c07a45); cursor:pointer; }
+.btn.quiet { color:#e8dcc4; background:#262a31; border-color:#3a3f48; }
+.btn:focus-visible, .pawn:focus-visible { outline:3px solid #7cc4ff; outline-offset:3px; }
+footer { text-align:center; font-size:14px; color:#8d887d; margin-top:6px; } footer a { color:#b3a992; }
+@media (prefers-reduced-motion:reduce) { .pawn, .pawn.home { transition-duration:.01s; } #result.on { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo" aria-label="LINKING"><b>LIN</b><i>KING</i></div>
+<h1 id="title">DAILY RUNE</h1>
+</header>
+<p class="goal" id="goal"></p>
+<div class="boardwrap"><svg class="board" id="board" role="group" aria-label="Board"></svg></div>
+<div class="tries" id="tries" aria-hidden="true"></div>
+<p class="status" id="status" role="status"></p>
+<section id="result">
+<h2 id="rtitle"></h2>
+<p id="rtext"></p>
+<button class="btn" id="share" type="button"></button>
+<a class="btn" id="ios" href="https://apps.apple.com/app/id6836969551"></a>
+<a class="btn" id="android" href="../#test"></a>
+<p id="more"></p>
+</section>
+<section class="how" id="how">
+<svg viewBox="0 0 96 96" aria-hidden="true" id="howpic"></svg>
+<span id="howtext"></span>
+</section>
+<footer><a href="../">LINKING: Rune Strategy</a> &middot; <a href="../privacy/">Privacy</a></footer>
+</main>
+<noscript>This puzzle needs JavaScript.</noscript>
+<script>
+"use strict";
+// The Daily Rune, light enough to open from a chat. It has no rules of its
+// own: data/*.json holds what the game's engine does for every move (see
+// linking/tools/export_rune_page.gd). Same puzzle, same day, as the app.
+const TEXT = {"de":{"%d tries left.":"Noch %d Versuche.","1 try left.":"Noch 1 Versuch.","A new rune tomorrow":"Morgen gibt es eine neue Rune","COPIED":"KOPIERT","DAILY RUNE #%d":"TAGESRUNE #%d","Find the one move that sends %d %s pawns home without losing any.":"Finde den einen Zug, der %d %s-Steine nach Hause schickt, ohne einen zu verlieren.","Find the one move that wins the match.":"Finde den einen Zug, der die Partie gewinnt.","First try!":"Beim ersten Versuch!","LINKING Daily Rune #%d":"LINKING Tagesrune #%d","NOT TODAY":"HEUTE NICHT","Not solved":"Nicht gelöst","Not that one.":"Der war es nicht.","PLAY LINKING ON IPHONE":"LINKING AUF DEM IPHONE SPIELEN","SHARE RESULT":"ERGEBNIS TEILEN","SOLVED":"GELÖST","Solved first try!":"Im ersten Versuch gelöst!","Solved on try %d":"Im %d. Versuch gelöst","Streak %d":"Serie %d","TRY LINKING ON ANDROID":"LINKING AUF ANDROID TESTEN","Tap one of your blue pawns first.":"Tippe zuerst auf einen deiner blauen Steine.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Das ganze Spiel: 20 Wächter, zu zweit an einem Handy, ohne Internet.","This was the move:":"Das war der Zug:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Du spielst Blau. Ein Stein zieht ein Feld in jede Richtung. Steine in einer diagonalen Reihe schieben gemeinsam: Wo sich beide Seiten Ecke an Ecke berühren, schickt die stärkere Linie die andere nach Hause."},"es":{"%d tries left.":"Quedan %d intentos.","1 try left.":"Queda 1 intento.","A new rune tomorrow":"Mañana, una runa nueva","COPIED":"COPIADO","DAILY RUNE #%d":"RUNA DIARIA #%d","Find the one move that sends %d %s pawns home without losing any.":"Encuentra el único movimiento que manda %d peones de %s a casa sin perder ninguno.","Find the one move that wins the match.":"Encuentra el único movimiento que gana la partida.","First try!":"¡A la primera!","LINKING Daily Rune #%d":"Runa diaria de LINKING #%d","NOT TODAY":"HOY NO","Not solved":"Sin resolver","Not that one.":"Ese no.","PLAY LINKING ON IPHONE":"JUEGA A LINKING EN IPHONE","SHARE RESULT":"COMPARTIR RESULTADO","SOLVED":"RESUELTA","Solved first try!":"¡Resuelto al primer intento!","Solved on try %d":"Resuelto en el intento %d","Streak %d":"Racha %d","TRY LINKING ON ANDROID":"PRUEBA LINKING EN ANDROID","Tap one of your blue pawns first.":"Toca primero uno de tus peones azules.","The full game: 20 guardians, a friend on one phone, no internet needed.":"El juego completo: 20 guardianes, con un amigo en un solo móvil, sin internet.","This was the move:":"Este era el movimiento:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Juegas con azul. Un peón se mueve una casilla en cualquier dirección. Los peones en diagonal empujan juntos: donde los bandos se tocan por las esquinas, la línea más fuerte manda a la otra a casa."},"fr":{"%d tries left.":"Encore %d essais.","1 try left.":"Encore 1 essai.","A new rune tomorrow":"Une nouvelle rune demain","COPIED":"COPIÉ","DAILY RUNE #%d":"RUNE DU JOUR #%d","Find the one move that sends %d %s pawns home without losing any.":"Trouve le seul coup qui renvoie %d pions %s chez eux sans en perdre aucun.","Find the one move that wins the match.":"Trouve le seul coup qui gagne la partie.","First try!":"Du premier coup !","LINKING Daily Rune #%d":"Rune du jour LINKING #%d","NOT TODAY":"PAS AUJOURD'HUI","Not solved":"Non résolu","Not that one.":"Pas celui-là.","PLAY LINKING ON IPHONE":"JOUER À LINKING SUR IPHONE","SHARE RESULT":"PARTAGER LE RÉSULTAT","SOLVED":"RÉSOLUE","Solved first try!":"Résolu du premier coup !","Solved on try %d":"Résolu à l'essai %d","Streak %d":"Série %d","TRY LINKING ON ANDROID":"ESSAYER LINKING SUR ANDROID","Tap one of your blue pawns first.":"Touche d'abord un de tes pions bleus.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Le jeu complet : 20 gardiens, à deux sur un téléphone, sans internet.","This was the move:":"Voici le coup :","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Tu joues les bleus. Un pion avance d'une case dans n'importe quelle direction. Les pions en diagonale poussent ensemble : quand les deux camps se touchent par les coins, la ligne la plus forte renvoie l'autre chez elle."},"id":{"%d tries left.":"Sisa %d percobaan.","1 try left.":"Sisa 1 percobaan.","A new rune tomorrow":"Besok ada rune baru","COPIED":"DISALIN","DAILY RUNE #%d":"RUNE HARIAN #%d","Find the one move that sends %d %s pawns home without losing any.":"Temukan satu-satunya langkah yang memulangkan %d bidak %s tanpa kehilangan satu pun.","Find the one move that wins the match.":"Temukan satu-satunya langkah yang memenangkan permainan.","First try!":"Percobaan pertama!","LINKING Daily Rune #%d":"LINKING Rune Harian #%d","NOT TODAY":"JANGAN HARI INI","Not solved":"Belum terpecahkan","Not that one.":"Bukan itu.","PLAY LINKING ON IPHONE":"MAINKAN LINKING DI IPHONE","SHARE RESULT":"BAGIKAN HASIL","SOLVED":"TERPECAHKAN","Solved first try!":"Terpecahkan di percobaan pertama!","Solved on try %d":"Terpecahkan di percobaan ke-%d","Streak %d":"Rentetan %d","TRY LINKING ON ANDROID":"COBA LINKING DI ANDROID","Tap one of your blue pawns first.":"Ketuk dulu salah satu pion birumu.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Game lengkapnya: 20 penjaga, main berdua di satu ponsel, tanpa internet.","This was the move:":"Ini langkahnya:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Kamu biru. Pion bergerak satu kotak ke segala arah. Pion yang berjajar diagonal mendorong bersama: saat kedua pihak bersentuhan di sudut, garis yang lebih kuat memulangkan yang lain."},"it":{"%d tries left.":"Restano %d tentativi.","1 try left.":"Resta 1 tentativo.","A new rune tomorrow":"Domani arriva una nuova runa","COPIED":"COPIATO","DAILY RUNE #%d":"RUNA DEL GIORNO #%d","Find the one move that sends %d %s pawns home without losing any.":"Trova l'unica mossa che rimanda a casa %d pedine %s senza perderne nessuna.","Find the one move that wins the match.":"Trova l'unica mossa che vince la partita.","First try!":"Al primo colpo!","LINKING Daily Rune #%d":"LINKING Runa del giorno #%d","NOT TODAY":"NON OGGI","Not solved":"Non risolto","Not that one.":"Non è quella.","PLAY LINKING ON IPHONE":"GIOCA A LINKING SU IPHONE","SHARE RESULT":"CONDIVIDI RISULTATO","SOLVED":"RISOLTA","Solved first try!":"Risolto al primo colpo!","Solved on try %d":"Risolto al tentativo %d","Streak %d":"Serie %d","TRY LINKING ON ANDROID":"PROVA LINKING SU ANDROID","Tap one of your blue pawns first.":"Tocca prima una delle tue pedine blu.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Il gioco completo: 20 guardiani, in due su un telefono, senza internet.","This was the move:":"Questa era la mossa:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Tu sei il blu. Una pedina si muove di una casella in ogni direzione. Le pedine in diagonale spingono insieme: dove le due parti si toccano negli angoli, la linea più forte rimanda l'altra a casa."},"pt":{"%d tries left.":"Restam %d tentativas.","1 try left.":"Resta 1 tentativa.","A new rune tomorrow":"Amanhã tem runa nova","COPIED":"COPIADO","DAILY RUNE #%d":"RUNA DIÁRIA #%d","Find the one move that sends %d %s pawns home without losing any.":"Ache a única jogada que manda %d peões %s para casa sem perder nenhum.","Find the one move that wins the match.":"Ache a única jogada que vence a partida.","First try!":"De primeira!","LINKING Daily Rune #%d":"Runa diária do LINKING #%d","NOT TODAY":"HOJE NÃO","Not solved":"Não resolvido","Not that one.":"Não é essa.","PLAY LINKING ON IPHONE":"JOGUE LINKING NO IPHONE","SHARE RESULT":"COMPARTILHAR RESULTADO","SOLVED":"RESOLVIDA","Solved first try!":"Resolvido de primeira!","Solved on try %d":"Resolvido na tentativa %d","Streak %d":"Sequência %d","TRY LINKING ON ANDROID":"TESTE LINKING NO ANDROID","Tap one of your blue pawns first.":"Toque primeiro em um dos seus peões azuis.","The full game: 20 guardians, a friend on one phone, no internet needed.":"O jogo completo: 20 guardiões, com um amigo no mesmo celular, sem internet.","This was the move:":"Esta era a jogada:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Você é o azul. Um peão anda uma casa em qualquer direção. Peões em diagonal empurram juntos: onde os dois lados se tocam pelos cantos, a linha mais forte manda a outra para casa."},"ru":{"%d tries left.":"Осталось попыток: %d.","1 try left.":"Осталась 1 попытка.","A new rune tomorrow":"Завтра новая руна","COPIED":"СКОПИРОВАНО","DAILY RUNE #%d":"РУНА ДНЯ #%d","Find the one move that sends %d %s pawns home without losing any.":"Найдите единственный ход, который отправит домой %d фишки (%s), не потеряв ни одной.","Find the one move that wins the match.":"Найдите единственный ход, который выигрывает партию.","First try!":"С первой попытки!","LINKING Daily Rune #%d":"LINKING Руна дня #%d","NOT TODAY":"НЕ СЕГОДНЯ","Not solved":"Не решено","Not that one.":"Не этот.","PLAY LINKING ON IPHONE":"ИГРАТЬ В LINKING НА IPHONE","SHARE RESULT":"ПОДЕЛИТЬСЯ","SOLVED":"РЕШЕНО","Solved first try!":"Решено с первой попытки!","Solved on try %d":"Решено с попытки %d","Streak %d":"Серия %d","TRY LINKING ON ANDROID":"ПОПРОБОВАТЬ LINKING НА ANDROID","Tap one of your blue pawns first.":"Сначала коснись одной из своих синих пешек.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Полная игра: 20 стражей, вдвоём на одном телефоне, без интернета.","This was the move:":"Вот этот ход:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Ты играешь синими. Пешка ходит на одну клетку в любую сторону. Пешки по диагонали толкают вместе: где стороны касаются углами, более сильная линия отправляет другую домой."},"tr":{"%d tries left.":"%d deneme kaldı.","1 try left.":"1 deneme kaldı.","A new rune tomorrow":"Yarın yeni bir rün var","COPIED":"KOPYALANDI","DAILY RUNE #%d":"GÜNÜN RÜNÜ #%d","Find the one move that sends %d %s pawns home without losing any.":"Hiç kaybetmeden %d %s taşı eve gönderen tek hamleyi bul.","Find the one move that wins the match.":"Oyunu kazanan tek hamleyi bul.","First try!":"İlk denemede!","LINKING Daily Rune #%d":"LINKING Günün Rünü #%d","NOT TODAY":"BUGÜN DEĞİL","Not solved":"Çözülemedi","Not that one.":"O değil.","PLAY LINKING ON IPHONE":"LINKING'İ IPHONE'DA OYNA","SHARE RESULT":"SONUCU PAYLAŞ","SOLVED":"ÇÖZÜLDÜ","Solved first try!":"İlk denemede çözüldü!","Solved on try %d":"%d. denemede çözüldü","Streak %d":"Seri %d","TRY LINKING ON ANDROID":"LINKING'İ ANDROID'DE DENE","Tap one of your blue pawns first.":"Önce mavi piyonlarından birine dokun.","The full game: 20 guardians, a friend on one phone, no internet needed.":"Oyunun tamamı: 20 muhafız, tek telefonda bir arkadaşla, internetsiz.","This was the move:":"Hamle buydu:","You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.":"Sen mavisin. Piyon her yöne bir kare gider. Çapraz dizilen piyonlar birlikte iter: iki taraf köşeden değdiğinde güçlü olan çizgi diğerini eve yollar."}};
+const EPOCH = 1795392000, DAY = 86400, TRIES = 3;
+const WEEK = [0,0,1,1,1,2,2], FILES = ["easy","medium","hard"];
+const URL_HERE = "https://victor-folorunso.github.io/apps/linking/rune/";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+
+const lang = (navigator.languages || [navigator.language || "en"]).map(l => l.slice(0,2).toLowerCase()).find(l => l === "en" || TEXT[l]) || "en";
+document.documentElement.lang = lang;
+const t = (s, ...v) => { let i = 0; return ((TEXT[lang] || {})[s] || s).replace(/%[sd]/g, () => v[i++]); };
+
+const mod = (a, b) => ((a % b) + b) % b;
+function today() {
+  const q = new URLSearchParams(location.search).get("day");   // testing only
+  if (q !== null && location.hostname === "localhost") return +q;
+  const now = new Date();
+  return Math.floor((now.getTime() / 1000 - now.getTimezoneOffset() * 60 - EPOCH) / DAY);
+}
+function pick(day) {
+  const level = WEEK[mod(day, 7)], per = WEEK.filter(l => l === level).length;
+  const place = WEEK.slice(0, mod(day, 7)).filter(l => l === level).length;
+  return { level, index: Math.floor(day / 7) * per + place };
+}
+
+// Progress, as the app keeps it: this browser only.
+const KEY = "linking-rune";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const day = today();
+if (store.day !== day) { store.day = day; store.misses = 0; store.solved = false; }
+const streak = () => (store.last >= day - 1 ? store.streak || 0 : 0);
+const over = () => store.solved || store.misses >= TRIES;
+
+const cell = s => ({ x: parseInt(s[0], 36), y: parseInt(s[1], 36) });
+const code = (x, y) => x.toString(36) + y.toString(36);
+const pairs = s => (s.match(/../g) || []);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+let puzzle, pawns = new Map(), chosen = null, busy = true, layerPawns, layerMarks;
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const DEFS = `<defs>
+<radialGradient id="f" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8cc8ff"/><stop offset=".45" stop-color="#268cff"/><stop offset="1" stop-color="#0a3f86"/></radialGradient>
+<radialGradient id="e" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb08a"/><stop offset=".45" stop-color="#ff4d1a"/><stop offset="1" stop-color="#7d1c04"/></radialGradient>
+<linearGradient id="slab" x2="0" y2="1"><stop offset="0" stop-color="#2b3038"/><stop offset="1" stop-color="#1b1e24"/></linearGradient></defs>`;
+function stone(parent, side, r) {
+  el("ellipse", { cx: 0, cy: r * .28, rx: r * .98, ry: r * .92, fill: "#000", opacity: .45 }, parent);
+  el("circle", { r, fill: side === "b" ? "url(#f)" : "url(#e)" }, parent);
+  // Kenaz is a small letter in the font, so it is drawn larger and thicker.
+  const big = side === "r";
+  const g = el("text", { "text-anchor": "middle", y: r * (big ? .62 : .42), "font-size": r * (big ? 1.9 : 1.25), stroke: "#fff", "stroke-width": big ? r * .05 : 0, "font-family": "Runic", fill: "#fff", opacity: .92 }, parent);
+  g.textContent = side === "b" ? "\u16C1" : "\u16B2";
+}
+
+function build() {
+  const { w, h } = puzzle, S = 40, P = 8, svg = $("board");
+  svg.innerHTML = DEFS;
+  svg.setAttribute("viewBox", `0 0 ${w * S + P * 2} ${h * S + P * 2}`);
+  el("rect", { width: w * S + P * 2, height: h * S + P * 2, rx: 12, fill: "#0b0d10" }, svg);
+  el("rect", { x: 3, y: 3, width: w * S + P * 2 - 6, height: h * S + P * 2 - 6, rx: 10, fill: "url(#slab)", stroke: "#8a5a33", "stroke-width": 1.5 }, svg);
+  const g = el("g", { transform: `translate(${P} ${P})` }, svg);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+    el("rect", { x: x * S + 1, y: y * S + 1, width: S - 2, height: S - 2, rx: 4, fill: (x + y) % 2 ? "#20242b" : "#282d35", stroke: "#c07a45", "stroke-opacity": .28 }, g);
+  layerMarks = el("g", {}, g);
+  layerPawns = el("g", {}, g);
+  reset();
+  // Tap a pawn, then roughly where it should go, as in the app.
+  svg.onclick = ev => {
+    if (busy || over()) return;
+    const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(g.getScreenCTM().inverse());
+    const x = Math.floor(p.x / S), y = Math.floor(p.y / S), here = pawns.get(code(x, y));
+    if (here && here.side === "b") return choose(chosen === here.at ? null : here.at);
+    if (!chosen) return say(t("Tap one of your blue pawns first."));
+    const c = cell(chosen), a = Math.round(Math.atan2(p.y / S - c.y - .5, p.x / S - c.x - .5) / (Math.PI / 4)) * Math.PI / 4;
+    const to = targets(chosen).find(k => { const d = cell(k); return d.x === c.x + Math.round(Math.cos(a)) && d.y === c.y + Math.round(Math.sin(a)); });
+    if (to) play(chosen, to);
+  };
+}
+const place = (n, at) => { const c = cell(at); n.style.transform = `translate(${c.x * 40 + 20}px, ${c.y * 40 + 20}px)`; };
+function reset() {
+  layerPawns.textContent = ""; pawns.clear(); choose(null);
+  for (const side of ["r", "b"]) for (const at of pairs(puzzle[side])) {
+    const node = el("g", { class: "pawn" + (side === "b" ? " mine" : "") }, layerPawns);
+    stone(node, side, 14.5);
+    place(node, at);
+    if (side === "b") {
+      node.setAttribute("tabindex", 0); node.setAttribute("role", "button");
+      const c = cell(at); node.setAttribute("aria-label", `${String.fromCharCode(65 + c.x)}${puzzle.h - c.y}`);
+      node.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!busy && !over()) choose(pawn.at); } };
+    }
+    const pawn = { side, at, node };
+    pawns.set(at, pawn);
+  }
+}
+function targets(from) {
+  const c = cell(from), out = [];
+  for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) {
+    const x = c.x + dx, y = c.y + dy;
+    if ((dx || dy) && x >= 0 && y >= 0 && x < puzzle.w && y < puzzle.h && !pawns.has(code(x, y))) out.push(code(x, y));
+  }
+  return out;
+}
+function choose(at) {
+  chosen = at; layerMarks.textContent = "";
+  if (!at) return;
+  const c = cell(at);
+  el("rect", { x: c.x * 40 + 1, y: c.y * 40 + 1, width: 38, height: 38, rx: 5, fill: "#268cff", opacity: .35 }, layerMarks);
+  for (const k of targets(at)) {
+    const d = cell(k), dot = el("g", { class: "dot", tabindex: 0, role: "button", "aria-label": `${String.fromCharCode(65 + d.x)}${puzzle.h - d.y}` }, layerMarks);
+    el("rect", { x: d.x * 40 + 2, y: d.y * 40 + 2, width: 36, height: 36, rx: 5, fill: "#7cc4ff", opacity: .14 }, dot);
+    el("circle", { cx: d.x * 40 + 20, cy: d.y * 40 + 20, r: 6, fill: "#7cc4ff", opacity: .9 }, dot);
+    dot.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(at, k); } };
+  }
+  say("");
+}
+function say(text, tone = "") { $("status").textContent = text; $("status").className = "status " + tone; }
+
+async function slide(from, to) {
+  const pawn = pawns.get(from);
+  choose(null);
+  layerPawns.appendChild(pawn.node);
+  pawns.delete(from); pawns.set(to, pawn); pawn.at = to; place(pawn.node, to);
+  await wait(calm ? 50 : 300);
+  const result = puzzle.m[from + to] || "", solved = result[0] === "!";
+  const sent = (solved ? result.slice(1) : result).match(/..../g) || [];
+  if (sent.length) {
+    const moving = sent.map(s => { const p = pawns.get(s.slice(0, 2)); p.node.classList.add("lift"); return [p, s.slice(2)]; });
+    await wait(calm ? 400 : 450);
+    for (const [p] of moving) pawns.delete(p.at);
+    for (const [p, at] of moving) { p.at = at; pawns.set(at, p); p.node.classList.add("home"); layerPawns.appendChild(p.node); place(p.node, at); }
+    await wait(calm ? 100 : 700);
+    for (const [p] of moving) p.node.classList.remove("lift", "home");
+  }
+  return solved;
+}
+async function play(from, to) {
+  if (busy) return;
+  busy = true;
+  if (await slide(from, to)) {
+    store.solved = true;
+    store.streak = store.last === day - 1 ? (store.streak || 0) + 1 : 1;
+    store.last = day; save(); return finish();
+  }
+  store.misses++;
+  if (store.misses >= TRIES) store.streak = 0;
+  save(); marks();
+  const last = store.misses >= TRIES;
+  say(t("Not that one.") + (last ? "" : " " + left()), "bad");
+  await wait(1300);
+  reset();
+  if (last) return answer();
+  busy = false;
+}
+async function answer() {
+  say(t("This was the move:"));
+  await wait(700);
+  const key = Object.keys(puzzle.m).find(k => puzzle.m[k][0] === "!");
+  await slide(key.slice(0, 2), key.slice(2));
+  finish();
+}
+const left = () => TRIES - store.misses === 1 ? t("1 try left.") : t("%d tries left.", TRIES - store.misses);
+function marks() {
+  $("tries").innerHTML = "";
+  for (let i = 0; i < TRIES; i++) $("tries").appendChild(document.createElement("span")).className =
+    i < store.misses ? "miss" : i === store.misses && store.solved ? "hit" : "";
+}
+function score() { return !store.solved ? t("Not solved") : store.misses === 0 ? t("Solved first try!") : t("Solved on try %d", store.misses + 1); }
+function shareText() {
+  let squares = "";
+  for (let i = 0; i < TRIES; i++) squares += i < store.misses ? "\u{1F7E5}" : i === store.misses && store.solved ? "\u{1F7E9}" : "\u2B1B";
+  const lines = [t("LINKING Daily Rune #%d", day + 1), squares + " " + score()];
+  if (streak() > 1) lines.push(t("Streak %d", streak()));
+  return lines.join("\n");
+}
+function finish() {
+  busy = true; marks(); say("");
+  $("rtitle").textContent = store.solved ? t("SOLVED") : t("NOT TODAY");
+  $("rtitle").style.color = store.solved ? "#7fd49a" : "#ff8a5c";
+  const lines = store.solved ? [store.misses === 0 ? t("First try!") : t("Solved on try %d", store.misses + 1)] : [];
+  if (streak() > 1) lines.push(t("Streak %d", streak()));
+  lines.push(t("A new rune tomorrow"));
+  $("rtext").textContent = lines.join(" \u00B7 ");
+  $("result").classList.add("on"); $("how").style.display = "none";
+  $("result").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "end" });
+}
+$("share").onclick = async () => {
+  const text = shareText() + "\n" + URL_HERE;
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text); $("share").textContent = t("COPIED"); } catch (e) { prompt("", text); }
+};
+
+function words() {
+  $("title").textContent = t("DAILY RUNE #%d", day + 1);
+  $("goal").textContent = puzzle.g === "w" ? t("Find the one move that wins the match.")
+    : t("Find the one move that sends %d %s pawns home without losing any.", puzzle.g, "Ember");
+  $("howtext").textContent = t("You are blue. A pawn moves one square any way. Pawns in a diagonal row push together: where the two sides touch corner to corner, the stronger line sends the other home.");
+  $("share").textContent = t("SHARE RESULT");
+  $("ios").textContent = t("PLAY LINKING ON IPHONE");
+  $("android").textContent = t("TRY LINKING ON ANDROID");
+  const ua = navigator.userAgent, android = /Android/.test(ua), apple = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  if (android) $("ios").style.display = "none";
+  if (apple) $("android").style.display = "none";
+  $("android").classList.toggle("quiet", !android);
+  $("more").textContent = t("The full game: 20 guardians, a friend on one phone, no internet needed.");
+  const pic = $("howpic");
+  pic.innerHTML = '<rect width="96" height="96" rx="10" fill="#20242b"/>';
+  for (const [s, x, y] of [["b", 18, 78], ["b", 42, 54], ["r", 66, 30]]) stone(el("g", { transform: `translate(${x} ${y})` }, pic), s, 11);
+  el("path", { d: "M76 20 l10 -10 m-8 0 h8 v8", stroke: "#f0b57c", "stroke-width": 3, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, pic);
+}
+(async () => {
+  try {
+    const { level, index } = pick(day);
+    const pool = await (await fetch(`data/${FILES[level]}.json`)).json();
+    puzzle = pool[mod(index, pool.length)];
+  } catch (e) { say("Could not load today's rune. Check your connection and reload.", "bad"); return; }
+  words(); build(); marks();
+  if (store.solved) finish();
+  else if (store.misses >= TRIES) finish();
+  else { busy = false; say(left()); }
+})();
+</script>
+</body>
+</html>
