@@ -64,6 +64,7 @@
       "status": "testing",
       "tagline": "Three match. One doesn't. Spot it.",
       "about": "A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.",
+      "browser_url": "https://victor-folorunso.github.io/apps/odd1out/play/",
       "icon": "odd1out/icon.png",
       "accent": "#FFD23F",
       "privacy": "privacy/odd1out.html",
