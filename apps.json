@@ -91,9 +91,9 @@
       "inapp_tip": true,
       "progress_note": "From a pencil sketch to version 1.1, oldest first.",
       "progress": [
-        {"file": "progress/01-sketch-fight.jpg", "date": "29 November", "caption": "My pencil sketch. The name, the elements and the health bars are already there"},
-        {"file": "progress/02-sketch-controls.jpg", "date": "29 November", "caption": "The controls, worked out on paper"},
-        {"file": "progress/03-first-playable.jpg", "date": "29 November", "caption": "The first playable version, the same day"},
+        {"file": "progress/01-sketch-fight.jpg", "caption": "My pencil sketch. The name, the elements and the health bars are already there"},
+        {"file": "progress/02-sketch-controls.jpg", "caption": "The controls, worked out on paper"},
+        {"file": "progress/03-first-playable.jpg", "date": "29 November", "caption": "The first playable version"},
         {"file": "progress/04-first-menu.jpg", "date": "30 November", "caption": "The first real menu"},
         {"file": "progress/05-arenas.jpg", "date": "5 December", "caption": "Five arenas and metal buttons"},
         {"file": "shots/shot-5.jpg", "date": "6 December", "caption": "Four symbols replace the hand and leg buttons"},

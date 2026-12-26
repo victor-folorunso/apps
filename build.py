@@ -543,7 +543,8 @@ def story(app):
 
 def progress(app):
     """"How it changed": dated pictures from first idea to now, oldest first.
-    "progress" in apps.json: [{"file": under <id>/, "date", "caption"}]."""
+    "progress" in apps.json: [{"file": under <id>/, "date", "caption"}].
+    Leave "date" out for sketches: we never say when one was drawn."""
     if not app.get("progress"):
         return ""
     figs = ""
@@ -551,8 +552,11 @@ def progress(app):
         with Image.open(ROOT / app["id"] / s["file"]) as im:
             w, h = im.size
         cap = html.escape(s["caption"])
-        figs += (f'<figure class="land"><div class="phone land" style="aspect-ratio:{w}/{h}"><img src="{s["file"]}" alt="{html.escape(app["name"])}, {html.escape(s["date"])}: {cap}" loading="lazy" width="{w}" height="{h}"></div>'
-                 f'<figcaption><b>{html.escape(s["date"])}</b><br>{cap}</figcaption></figure>')
+        when = html.escape(s.get("date", ""))
+        when_alt = f", {when}" if when else ""
+        when_line = f"<b>{when}</b><br>" if when else ""
+        figs += (f'<figure class="land"><div class="phone land" style="aspect-ratio:{w}/{h}"><img src="{s["file"]}" alt="{html.escape(app["name"])}{when_alt}: {cap}" loading="lazy" width="{w}" height="{h}"></div>'
+                 f'<figcaption>{when_line}{cap}</figcaption></figure>')
     more = f' <a href="{html.escape(app["progress_post"])}">Read the whole story</a>.' if app.get("progress_post") else ""
     return f"""<div class="pg-sec rv"><h2>How it changed</h2><p>{html.escape(app.get("progress_note", ""))}{more}</p></div>
 <div class="gallery-wrap rv"><div class="gallery" id="prog" tabindex="0" role="group" aria-label="How {html.escape(app["name"])} changed">{figs}</div>
