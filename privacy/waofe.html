@@ -14,6 +14,9 @@
   <ul>
     <li>a <strong>random player number</strong> made by the game on first launch, and a scrambled (hashed) form of a secret only your phone knows. Neither says anything about you;</li>
     <li>the <strong>fighter name</strong> you chose, your online <strong>rating</strong>, wins and losses, your best <strong>Infinity</strong> time and how often you held <strong>the Seal</strong>. Your fighter name, rating, Infinity time and Seal record appear on the public leaderboards, so don't use your real name if you'd rather not;</li>
+    <li>your <strong>coins and items</strong>: how many coins you have, what you own, your upgrades, Story stars, daily reward and any bid on the Seal. From version 1.2 the server decides these, so they are kept whether the backup is on or off;</li>
+    <li>your <strong>coin purchases</strong>: the store's purchase reference and which pack it was, so each one is paid out exactly once;</li>
+    <li>a <strong>replay</strong>, only when you tap Share on it: the fighter names, elements, looks and button presses of that fight. Anyone with its link or code can watch it. It is deleted after 30 days;</li>
     <li>a <strong>backup of your progress</strong> (the list under "What stays on your phone", plus which coin purchases were already paid out, so a purchase is never counted twice). It is updated a few seconds after your progress changes, while "Back up my progress online" is on;</li>
     <li>a <strong>transfer code</strong>, only if you ask for one, deleted when it is used or after 24 hours.</li>
   </ul>
@@ -24,13 +27,16 @@
   <p>"Play nearby" connects two phones on the same Wi-Fi directly. They exchange your fighter name, element, looks, Legendary Arts and button presses, and nothing else; this doesn't pass through us. On iPhone the game asks for Local Network permission for this.</p>
 
   <h2>Buying coins</h2>
-  <p>Coin packs are bought through Google Play or the App Store. They handle the payment; we never see your card or account details. The game only receives a purchase reference to pay out your coins once.</p>
+  <p>Coin packs are bought through Google Play or the App Store. They handle the payment; we never see your card or account details. The game receives a purchase reference (on iPhone, the App Store receipt), and our server checks it with the store before giving your coins.</p>
+
+  <h2>Replays and videos</h2>
+  <p>Finished fights are recorded on your phone as button presses. They stay there unless you share one. On iPhone, the Video button films the game's own screen and sound after you agree, never the microphone or camera, and the video goes only where you send it.</p>
 
   <h2>Turning it off and deleting it</h2>
   <p>On the <strong>Profile</strong> screen:</p>
   <ul>
     <li><strong>Back up my progress online</strong> switches the backup off or on;</li>
-    <li><strong>Delete my online data</strong> deletes your backup, rating, times, name and any transfer code from our server at once, and removes you from the leaderboards. Your progress on the phone stays.</li>
+    <li><strong>Delete my online data</strong> deletes your backup, rating, times, name and any transfer code from our server at once, and removes you from the leaderboards. Your coins, items, purchase references and any Seal bid carry on under a new random number with no name, so you don't lose what you own. Replays you shared are deleted when their 30 days are up. Your progress on the phone stays.</li>
   </ul>
   <p>You can also ask us to delete it by email (below), giving the fighter name you use.</p>
 
@@ -42,7 +48,7 @@
   <p>Fights show blood, cuts, bruises and burns, and some finishing moves are graphic. You can turn this off in Settings, under "Blood and wounds". The game is still meant for adults with it off.</p>
 
   <h2>Permissions</h2>
-  <p>The game uses the internet for online play and the backup, the local network for "Play nearby", and vibration for hit feedback. It asks for no camera, microphone, location, contacts or storage access.</p>
+  <p>The game uses the internet for online play and the backup, the local network for "Play nearby", and vibration for hit feedback. On iPhone it asks before filming a replay, and before saving a video to your photos. It asks for no camera, microphone, location or contacts access.</p>
 
   <h2>Sharing</h2>
   <p>We don't sell or share your information with anyone. Cloudflare runs the server for us and processes it only to do that.</p>
