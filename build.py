@@ -917,6 +917,7 @@ def main():
             pages.append(f"{app['id']}/{app['puzzle']['path']}")
         pages += [f"{app['id']}/{slug}/" for key, (slug, _, _) in EXTRA_PAGES.items() if app.get(key)]
     pages += [f"{cid}/" for cid in concepts()]
+    pages += [f"{cid}/play/" for cid in concepts() if (ROOT / cid / "play").exists()]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")

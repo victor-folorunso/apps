@@ -38,5 +38,24 @@
       "shot-4-long-fall.jpg": "Nearly empty, and it breaks"
     },
     "shots_note": "Captured from the app in an emulator, with the tilt simulated."
+  },
+  "omicron": {
+    "name": "Omicron",
+    "tagline": "One game, built seven ways, then scrapped.",
+    "description": "A scrapped mobile game about digging for gems and robbing people, built seven ways. Play the five prototypes in your browser.",
+    "accent": "#ffd166",
+    "label": "Scrapped game",
+    "intro": "<p>Dig for gems, carry them out, and if somebody kills you first, your gems are theirs. I built it seven ways in December 2026 and scrapped it, because none of them was unique enough.</p><p><a href=\"play/\"><b>Play the five prototypes in your browser</b></a></p>",
+    "caption": "All seven versions in 50 seconds, recorded on my PC with bots and a test robot playing. No sound.",
+    "shots": {
+      "shot-1-version-1.jpg": "Version 1",
+      "shot-2-version-2.jpg": "Version 2",
+      "shot-3-the-heist.jpg": "The Heist",
+      "shot-4-trapper.jpg": "Trapper",
+      "shot-5-deeper.jpg": "Deeper",
+      "shot-6-rob-my-temple.jpg": "Rob My Temple",
+      "shot-7-one-hunter.jpg": "One Hunter"
+    },
+    "shots_note": "Captured on a PC."
   }
 }
