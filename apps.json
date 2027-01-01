@@ -63,7 +63,7 @@
       "app_store": "https://apps.apple.com/app/id6837359227",
       "status": "testing",
       "tagline": "Three match. One doesn't. Spot it.",
-      "about": "A picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels, stars to earn, daily goals. No timer, no account.",
+      "about": "A free picture puzzle game: four pictures, three share something, tap the odd one out. 500 tricky levels and five daily puzzles to share. No timer, no account.",
       "browser_url": "https://victor-folorunso.github.io/apps/odd1out/play/",
       "icon": "odd1out/icon.png",
       "accent": "#FFD23F",
@@ -76,7 +76,17 @@
       "wait_tip": true,
       "inapp_tip": true,
       "press": "press/odd1out.html",
-      "press_updated": "4 December 2026"
+      "press_updated": "1 January 2027",
+      "faq": [
+        ["What is Odd One Out?", "Odd One Out is a free picture puzzle game for iPhone, Android and web browsers. Each level shows four pictures. Three share a hidden rule and one breaks it. You tap the one that doesn't belong, and the game then explains the rule."],
+        ["Is Odd One Out free?", "Yes. All 500 levels and the Daily Five are free. You can buy coin packs or watch a video for extra coins in the phone app, but you never have to."],
+        ["What is the Daily Five?", "Five puzzles a day, the same for everyone. You get two tries at each one and a row of coloured squares to share at the end, without giving away the answers. Play it in your browser, or in the phone app from version 1.2."],
+        ["Can I play Odd One Out online without installing it?", "Yes. It runs in your browser at https://victor-folorunso.github.io/apps/odd1out/play/ with no download and no account."],
+        ["Does Odd One Out work offline?", "Yes. The levels in the phone app work without internet. You only need a connection for videos and purchases."],
+        ["Is there a timer?", "No. You can think as long as you like. You get two tries per level."],
+        ["Which phones does it work on?", "iPhones with iOS 16.4 or later, from the App Store. The Android version is in testing on Google Play, and you can join the test on this page."],
+        ["Who made Odd One Out?", "Victor Folorunso, a solo developer in Oyo, Nigeria, who publishes apps under the name wonderperk."]
+      ]
     },
     {
       "id": "waofe",

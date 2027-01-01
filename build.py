@@ -621,6 +621,18 @@ def test_panel(app, name, how):
 {TEST_OPEN % {"id": app["id"]}}"""
 
 
+def faq(app):
+    """Questions people ask, answered on the page and marked up for search engines
+    and AI assistants: "faq" in apps.json is a list of [question, answer]."""
+    items = app.get("faq") or []
+    if not items:
+        return "", []
+    rows = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in items)
+    section = f'<section class="app-story" id="faq"><div class="glass prose rv"><h2>Questions</h2>{rows}</div></section>'
+    return section, [{"@type": "FAQPage", "@id": SITE + app["id"] + "/#faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}]
+
+
 def app_page(app, data):
     play = f"https://play.google.com/store/apps/details?id={app['package']}"
     name = html.escape(app["name"])
@@ -698,6 +710,7 @@ public release.</p>"""
     dup = " dup" if gallery and not m["video"] else ""
     about = story(app) or f"<h3>About {name}</h3><p>{html.escape(app['about'])}</p>"
     promo = promo_box(app['promo']) if app.get('promo') else ""
+    questions, faq_ld = faq(app)
     body = f"""
 <section class="app-hero{dup}">
 <div class="rv in">
@@ -714,7 +727,7 @@ public release.</p>"""
 <div class="glass prose rv">{about}</div>
 {MAKER % {"name": name}}
 </section>
-{progress(app)}{promo}
+{questions}{progress(app)}{promo}
 {test_panel(app, name, how)}
 <p class="more-links"><a href="privacy/">Privacy policy</a>{extra_links(app)} &middot; Contact: <a href="mailto:{data['contact']}">{data['contact']}</a></p>"""
     if app.get("track_url"):
@@ -726,7 +739,7 @@ public release.</p>"""
     return page(title, blurb(app.get("about", app["tagline"])), body, 1,
                 app.get("accent", "#e0a36a"), path=f"{app['id']}/",
                 image=f"/apps/{app['id']}/" + (m["banner"] or "icon.png"),
-                ld=[app_ld(app, m), STUDIO, crumbs(f"{app['id']}/", app["name"])])
+                ld=[app_ld(app, m), STUDIO, crumbs(f"{app['id']}/", app["name"]), *faq_ld])
 
 
 def reading_page(app, title, text, updated, depth=2):
