@@ -109,6 +109,8 @@ def app_ld(app, m):
          "operatingSystem": ", ".join(systems),
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
          "author": VICTOR, "publisher": {"@id": STUDIO["@id"]}}
+    if app.get("store_name"):  # the longer name on the stores
+        d["alternateName"] = app["store_name"]
     if game:
         d["gamePlatform"] = systems
     if stores:
@@ -734,7 +736,8 @@ public release.</p>"""
         body += TRACK % {"url": app["track_url"], "app": app["id"]}
     kind = "game" if "game" in app.get("about", "").lower() else "app"
     where = "Android and iPhone" if app.get("app_store") else "Android"
-    title = next(t for t in (f"{app['name']}: {app['tagline']} ({where} {kind})", f"{app['name']}: {app['tagline']}",
+    # "search_title" in apps.json: the words people search for, when the tagline doesn't hold them.
+    title = app.get("search_title") or next(t for t in (f"{app['name']}: {app['tagline']} ({where} {kind})", f"{app['name']}: {app['tagline']}",
                              f"{app['name']}, an {where} {kind} by wonderperk") if len(t) <= 72)
     return page(title, blurb(app.get("about", app["tagline"])), body, 1,
                 app.get("accent", "#e0a36a"), path=f"{app['id']}/",

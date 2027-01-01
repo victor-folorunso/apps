@@ -125,11 +125,47 @@
     {
       "id": "lineup",
       "name": "Lineup",
+      "store_name": "Lineup: Eyewitness Game",
+      "search_title": "Lineup: Eyewitness Game That Tests Your Memory for Faces",
       "package": "com.wonderperk.lineup",
       "app_store": "https://apps.apple.com/app/id6843669829",
       "status": "testing",
       "tagline": "You saw the face for a second. Now pick it out.",
-      "about": "An eyewitness game: see a face for a moment, look through mugshots, then pick the culprit out of a lineup, or say they aren't there. Chapter 1 is 12 connected cases with a different witness every time. It's free, with no account.",
+      "about": "Lineup is a free eyewitness memory game for iPhone. See a culprit's face for a moment, look through mugshots, then pick it out of a police lineup, or say they aren't there. Chapter 1 is 12 connected cases with a different witness every time. No account needed.",
+      "faq": [
+        [
+          "What is Lineup?",
+          "Lineup is a face memory game about being an eyewitness. You see a culprit's face for a moment, look through a book of mugshots, then pick the person you saw out of a police lineup, or say they aren't there."
+        ],
+        [
+          "Is Lineup free?",
+          "Yes. Chapter 1, Street Robberies, has 12 cases and is free, with no waiting between them. You don't need an account."
+        ],
+        [
+          "Is there a game that tests how well you remember faces?",
+          "Yes, that is what Lineup does. Each case shows you one face briefly, puts other faces in between, then asks you to find the first one again in a lineup. A setting called Faces only skips the stories and leaves just the test."
+        ],
+        [
+          "Is the culprit always in the lineup?",
+          "No. Sometimes the person you saw isn't there, and the right answer is to say so. Picking someone anyway sends an innocent person to jail."
+        ],
+        [
+          "Is Lineup a detective game?",
+          "It's a crime game from the witness's side. The cases in a chapter link into one investigation, and what you remember decides who gets charged."
+        ],
+        [
+          "Are the faces real people?",
+          "No. Every face in the game is a made-up person."
+        ],
+        [
+          "Which phones does it work on?",
+          "iPhones with iOS 16.4 or later, from the App Store. The Android version is in testing on Google Play, and you can join the test on this page."
+        ],
+        [
+          "Who made Lineup?",
+          "Victor Folorunso, a solo developer in Oyo, Nigeria, who publishes apps under the name wonderperk."
+        ]
+      ],
       "icon": "lineup/icon.png",
       "accent": "#F0A848",
       "privacy": "privacy/lineup.html",
